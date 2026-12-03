@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:85dc1c9daa2eb876a61cc06b243e2a2f5255e436e250a0486b3e9ad216ce08d5",
+  "pageVersion": "sha256:92ccc932a91978f23ba881a552b8b9e2ddd55c599c9fc390988b46a728654229",
   "claims": [
     {
       "id": "claim_fc612ca95e764c84b4bd1c6e12a8536a",
@@ -154,11 +154,11 @@
     },
     {
       "id": "claim_e37d2a78529b4f478f44b532dac90c46",
-      "statement": "Anthropic-specific middleware includes AnthropicPromptCachingMiddleware for caching conversation prefixes to reduce API latency and cost, ClaudeBashToolMiddleware for exposing native bash tool (bash_20250124) with sandboxing, and StateFileSearchMiddleware providing Glob and Grep search tools over state-based files.",
+      "statement": "Anthropic-specific middleware includes AnthropicPauseTurnMiddleware for handling pause_turn stop reasons and automatic continuations, AnthropicPromptCachingMiddleware for caching conversation prefixes to reduce API latency and cost, ClaudeBashToolMiddleware for exposing native bash tool (bash_20250124) with sandboxing, and StateFileSearchMiddleware providing Glob and Grep search tools over state-based files.",
       "evidence": [
         {
-          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/__init__.py",
-          "version": "repo-file-v1:sha256:0dc62ec44fed335cf594ed243d8e887731e07441b13a70386be0176fac3641a0"
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/__init__.py#L1-L31",
+          "version": "repo-lines-v1:sha256:734b62300618415e2325bc22e02bc08626870e2c793d499b4f3c73fabfb7a33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlN2JjZmQ4ZGVjYTY0ZWZhM2Q2OWQ4YTMwMDNmNGY4NGJiMTM3OTE2OTY3YmE3ODFkNGQ5NjNhN2Y5NGE3OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/bash.py#L19-L82",
@@ -167,6 +167,10 @@
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/file_search.py#L89-L115",
           "version": "repo-lines-v1:sha256:08889c002c3ac381c46a33e05ca3081431a4eaa94ebaf8fb7844d44b072839c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyOTk3ZjYwNTQ2ZDE1MzY2Y2NiZTlhMzVmOWI4ZDI3ZDE3NGJkODBjMzNmMzFhYjBhYjUzMWVlMGM0MGY5ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkYzk0NWE2N2EyNzE1Zjc0Y2Q3Mjk0Yzk1NDJkMzg2NWVlMzAxY2YzNTFmNzEwODg5Njg3ZDNkMmE3MzFlMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZTIyM2QzNzA5ZGVkMTdkY2I4YTZiZmEzNjYxNmFlMzZiYmQ4ZTExNmFjNDgyYjU4ZGMzMTQ5NDZjM2ZiMGEifQ"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L68-L106",
+          "version": "repo-lines-v1:sha256:0433afd53b2d7eac7cadfeb6c049a5b22fefc1ea7d05ac1f9865b6c4d3f42337:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOWIxNzI2MTAyMDE4ODAwMDBmYmI3ODRmMTY4N2U1ZGZkMTVmOWExZTFjOTk1MzQyYTIzOGZhZDk0MzZkZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxOGFlMDAzNjJjOTVlZDRkNGQzYWI5MmUwYjc1NThkMjA5NTdlZGJhNDY2ZTY0YjE1ZjAwZjI3MGNmMDFkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNzZkZWNlNWY5Y2JlNWY1ZDgzMzJjOTNiMTM3NDkyOWFhZTUyODE1NzlkN2I0NDNmZjU2ZTZlYWNjOWNjNTUifQ"
         },
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/prompt_caching.py#L47-L150",
@@ -207,10 +211,66 @@
           "version": "repo-lines-v1:sha256:08889c002c3ac381c46a33e05ca3081431a4eaa94ebaf8fb7844d44b072839c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyOTk3ZjYwNTQ2ZDE1MzY2Y2NiZTlhMzVmOWI4ZDI3ZDE3NGJkODBjMzNmMzFhYjBhYjUzMWVlMGM0MGY5ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkYzk0NWE2N2EyNzE1Zjc0Y2Q3Mjk0Yzk1NDJkMzg2NWVlMzAxY2YzNTFmNzEwODg5Njg3ZDNkMmE3MzFlMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZTIyM2QzNzA5ZGVkMTdkY2I4YTZiZmEzNjYxNmFlMzZiYmQ4ZTExNmFjNDgyYjU4ZGMzMTQ5NDZjM2ZiMGEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0e670032533740828e4195b2fca46125",
+      "statement": "AnthropicPauseTurnMiddleware implements wrap_model_call and awrap_model_call wrapper handlers that detect pause_turn stop reasons (finish_state == 'suspended' and model_provider == 'anthropic') and automatically continue the model turn with the same tools and no added messages until the turn ends or max_continuations is exceeded, raising PauseTurnLimitExceededError with collected messages when the limit is reached.",
+      "evidence": [
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L125-L186",
+          "version": "repo-lines-v1:sha256:eb1888a37c5720b5537239ae7e68e30a5e6116333114ed2d067ce33195d91bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNzFhMGExMzM4YjZlODZjZGFiNjVjNjliODU0NzgxNzIxNWJkYjA0M2MxMDY3ZGM0MTU4MmUwMjE1ZWVmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMGZhNDYzZTE2M2IyNjYwMzdlZjgyZWQwYmI2NTdkMjU3MWUwZjQ2NDE0YTQyNzBhOTA2MjI4YzllOTExOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNzdkZTk5NTFkZWExNDFjMjMwNDA0NzQ1NjAzOGE0ZDBjOWFiMzllOGYxODRjYjE1ZGQ0ZTA0NDE4MDQwOGYifQ"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L189-L203",
+          "version": "repo-lines-v1:sha256:f4a11bbc5059d0fc5ce71b1a721973105b2fbc06883ec648c535f3b691f495c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNTZmYTEyNWFhOGRhMmI3NTdhZGRiMmI1OWY3NDkzZjM0NGUwZjlmYWQ1YzE3ZTUwZDA3MjQ1YzA5NjYyYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NzIyOWU5ZGE0M2JhYTI0N2MxOWQxNDk1ZGI1YzVlZGZhODIyMzhkZjkwMzkyM2VmYzEyNmYxZGY1ZTg0YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7675571cf9c40ec96f57f105c9c68a0",
+      "statement": "AnthropicPauseTurnMiddleware has configurable max_continuations parameter (default: 5) that specifies the maximum continuation requests allowed before raising PauseTurnLimitExceededError; PauseTurnLimitExceededError carries max_continuations and messages fields to allow callers to inspect partial responses and determine if they should retry with higher limits.",
+      "evidence": [
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L110-L123",
+          "version": "repo-lines-v1:sha256:01870aeb80379cc46e407ddc8712f56b6475393df9cb2ff8b5c8efc89cf01d92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYTZlYzZkZmJjNDg5MGE1NTM4N2M5MWZkOGUyNjhhZGYxMzQwNDNhYjAwNzY5ZDVkN2ZjZjQ1NDczMTQ0YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YjJmZDBiZTM0Y2FkNTU4ZjY0YjBjOWJhMDAzOTExYjViNTk1ZGY3ZWE5ODE3ZTM1NWJmY2QwZTBlM2ZjMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNzZkZWNlNWY5Y2JlNWY1ZDgzMzJjOTNiMTM3NDkyOWFhZTUyODE1NzlkN2I0NDNmZjU2ZTZlYWNjOWNjNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYTk2NjFkOGY1ZjViODU4OTFjNGNkNDg3ZmEyMzhkMGY0YzdmMDk2ZDc2OTAwZTJkZGIzOTY3N2MzNDE3NjgifQ"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L50-L65",
+          "version": "repo-lines-v1:sha256:d6deb7f2ea14a19b98eef97175f8e6c37bcc154e37a2158224de6c52b70853af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjM5MTQ3MTgzYjc5OTY5NGZmMmZiODBkOTU4YjQ1N2JhOTNiMTQ0ZjY0ZDEwNTg5ZTQzMzBkMjE4ZWEwMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNTBkMzFhOTlmNGViYjQyNWZhZTIzN2IyNTVmYmI4MWM0YmZlMzRlOWYzYWQwMDdlYTI3MGI4ZGZlYTkwNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4OTdmZWQzNDRiNTQ5MWZlNjJkMmM5ZTJiZjBiZGIyYjAyZDYyOTUxNzRkNmYzMTg2YzczOWZhYzhjYTE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMjQ2ODQ4MjA5YzA2MDJiYWRjMTc3MTVhMWU0MGE0NGRkZmFkM2UyNWUwZTU1Y2IyYzM2M2IzZTAxNTk3MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac805fe69c0c46589ad953097cde4ba6",
+      "statement": "AnthropicPauseTurnMiddleware sets trace_policy to TracePolicy(process_inputs=omit_payload) to omit message payloads from hook spans while keeping timing information, useful for large conversations with server tools.",
+      "evidence": [
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L108-L108",
+          "version": "repo-lines-v1:sha256:056aa59d539a96c2976371491972f8e65306b21d160b2272df11104aef7ab7bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU2YWE1OWQ1MzlhOTZjMjk3NjM3MTQ5MTk3MmY4ZTY1MzA2YjIxZDE2MGIyMjcyZGYxMTEwNGFlZjdhYjdiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU2YWE1OWQ1MzlhOTZjMjk3NjM3MTQ5MTk3MmY4ZTY1MzA2YjIxZDE2MGIyMjcyZGYxMTEwNGFlZjdhYjdiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwOGZmZTQyNTc0MGU4ZDI3NGI1OGYyMTc0ODAyNjI4ZjZkZWY4MzI0M2Q5ZTJmN2RkOWFlNTk0ZDhiOTVlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU4YWIwMDlhOGFmMDQ4Yjk0YTc1MWUzMGM2ZGQ4M2ViZjdjMWUzYjY2NGJmYzM3YjRkNmIyZDQ5OTU2NGZkNyJ9"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L31-L40",
+          "version": "repo-lines-v1:sha256:4bfbad0bac0a92b8511cac16ef606932d6abc8ec139026c7bbea456907bbc7d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMjgxZTY1YTczODQxMmFiYWY5N2U5OGZkZTJjOTA2NmMwOTgxMzc2YzNjMTAwODFlZjhlZTAxNjJlMTA2OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTE5MDBhNjc4MTYzMjU0ZDJhNmM3OWRjNzE4ZmNhMzg2M2YzN2NmMDZkYjdhNTg1NmZjYTNiN2NiMmJlMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMGY1YjhiN2E0YzJiOTRmMjRiZWZmMjQ0NWQ1YzQ0MmNlOWUzNmIwZGM2YTA1N2JlOWVlNGRmOGVkYjQxYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNzQzMWRmYTAwNGY4NDUxMGM2ZjVlNTRhMzJkNzY0MGEzMTRkN2RhZWJhNWVjZTI3N2ExZTk4MTExODlkOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11c3ac2d51d34c94b0e74e28ebd7d427",
+      "statement": "AnthropicPauseTurnMiddleware only handles pause_turn for Anthropic models; responses from non-Anthropic providers with pause_turn or similar stop reasons pass through unchanged because they lack the Anthropic-specific metadata and finish_state values.",
+      "evidence": [
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L189-L197",
+          "version": "repo-lines-v1:sha256:44506579a490791a908408e6a6d5e0d4a0e909ba5387c57839584a9d837cd2af:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1NmZhMTI1YWE4ZGEyYjc1N2FkZGIyYjU5Zjc0OTNmMzQ0ZTBmOWZhZDVjMTdlNTBkMDcyNDVjMDk2NjJjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNkZjJhY2YwNmU4YzNmMDNjNzEzNWM2ZThhYzVhOWNhNTQzMmFiZTA2YTc0YWNhMGZkZDlhNTNhMDA4Zjk4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNlMjZmNzYzYjhjYjA5OGNiOWU2N2E2NmNiODI4OGMzMDU5YmNhNGQxNjY0MGEyOGQ5YmY4OWFiNWMzYWFlYSJ9"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L83-L84",
+          "version": "repo-lines-v1:sha256:2d306c099a48e3e360a320bc62894142035d3a15c238c3637df9abba02bc5c8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFiZDhhMzQ4MjNmN2YyM2YwZGFlYWEyMzlmMzkwOGJmYzRiZDVhY2MzZWJmNDdkMjJiOGU3M2ViNGRmMTIxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk4MjJlZmFhNWRiZDMyYzQ2OTIxYjMxMDk3Y2IxZjdmODJlYmU4YmUwMDIyZDUwYjcwMTdkZWE4NWUyYTM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjg2MDA3MDI1NzMyZjgyOTBiMWJiNzgxMWNmM2FlY2U3NjA4ZWJiMWMyNTM0YTZlZDMwYWI2YTIwMGExNjFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTIzYWFiZGJlMmEyODMzYmQxNzdmZDgzNzU4MzE0YjFkODU5MTdjYWE3ODUxYjlkOTQ0MmVlZmEzNGI4NjcxMyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-18T08:17:15.497Z"
+    "at": "2026-12-03T08:22:08.529Z"
   }
 }

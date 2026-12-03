@@ -1,11 +1,11 @@
 ---
 type: "Getting Started"
 title: "LangChain Repository Quick Start"
-description: "Entry point for engineers: orient to the monorepo structure, run first tests, understand what to edit for common tasks, and route to major development areas."
-tags: [quickstart, getting-started, monorepo, setup, development, first-steps, cli-reference]
+description: "Entry point for engineers: orient to the monorepo structure, run first tests, understand what to edit for common tasks, and route to major development areas. Covers setup, testing, block translators for content conversion, and middleware composition patterns."
+tags: [quickstart, getting-started, monorepo, setup, development, first-steps, cli-reference, block-translators, middleware]
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-02T08:22:09.653Z
+    at: 2026-12-03T08:22:08.529Z
 sources:
   - id: openwiki-source-4d1645cb6317345817452838
     resource: repo://.pre-commit-config.yaml
@@ -17,6 +17,8 @@ sources:
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-0f6ea1dd09fb4675ff4112b1
     resource: repo://libs/core/langchain_core/messages/__init__.py
+  - id: openwiki-source-2e77747f30fe980d17d5d1a2
+    resource: repo://libs/core/langchain_core/messages/block_translators/__init__.py
   - id: openwiki-source-e7908d069731cffec228727e
     resource: repo://libs/core/langchain_core/output_parsers/__init__.py
   - id: openwiki-source-c46a1d181ab64e61460c84c6
@@ -39,11 +41,13 @@ sources:
     resource: repo://libs/langchain_v1/langchain/chat_models/__init__.py
   - id: openwiki-source-49fbcc45434b619b68220bf9
     resource: repo://libs/Makefile
+  - id: openwiki-source-6fa6e4a0f13e64dd9907ccc9
+    resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/__init__.py
   - id: openwiki-source-1e66a9da38565f8901e651f4
     resource: repo://libs/partners/openai/langchain_openai/__init__.py
   - id: openwiki-source-48ce5ee900993294d349b4e8
     resource: repo://libs/standard-tests/langchain_tests/__init__.py
-generated: { by: "openwiki/0.5.0", at: "2026-12-02T08:22:09.653Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 ---
 
 ## Welcome to LangChain Development
@@ -74,10 +78,10 @@ LangChain is organized as a **three-layer architecture** in `/libs/`:
 
 | Layer | Edit when you are… | Key files |
 |-------|-----|-----------|
-| **core** | Adding or modifying base abstractions and core interfaces: `Runnable`, `BaseChatModel`, messages, tools, prompts, callbacks, output parsers. | `libs/core/langchain_core/` |
+| **core** | Adding or modifying base abstractions and core interfaces: `Runnable`, `BaseChatModel`, messages, tools, prompts, callbacks, output parsers, **block translators for content conversion**. | `libs/core/langchain_core/` |
 | **langchain** | Working on legacy features in langchain-classic (mostly read-only; new features go to langchain_v1). | `libs/langchain/langchain_classic/` |
-| **langchain_v1** | Building agent factory features (`create_agent`), middleware composition, model initialization (`init_chat_model`), or high-level orchestration. | `libs/langchain_v1/langchain/agents/factory.py`, `libs/langchain_v1/langchain/chat_models/base.py` |
-| **partners/{name}** | Adding a new LLM provider (OpenAI, Anthropic, etc.), implementing `ChatModel`, handling message conversion, or adding provider-specific features (streaming, tool calling, structured output). | `libs/partners/{provider}/langchain_{provider}/chat_models/base.py` |
+| **langchain_v1** | Building agent factory features (`create_agent`), **middleware composition**, model initialization (`init_chat_model`), or high-level orchestration. | `libs/langchain_v1/langchain/agents/factory.py`, `libs/langchain_v1/langchain/agents/middleware/`, `libs/langchain_v1/langchain/chat_models/base.py` |
+| **partners/{name}** | Adding a new LLM provider (OpenAI, Anthropic, etc.), implementing `ChatModel`, handling message conversion, **registering block translators**, or adding provider-specific **middleware** (e.g., `AnthropicPauseTurnMiddleware`). | `libs/partners/{provider}/langchain_{provider}/chat_models/base.py`, `libs/partners/{provider}/langchain_{provider}/middleware/` |
 | **standard-tests** | Defining reusable test suites and test fixtures for evaluating chat models, embeddings, and tools across all providers. | `libs/standard-tests/langchain_tests/` |
 | **model-profiles** | Publishing model metadata, capability profiles, context windows, and supported features for discovery by `init_chat_model`. | `libs/model-profiles/langchain_model_profiles/` |
 
@@ -229,21 +233,22 @@ Use the table below to route to detailed documentation:
 | Task | Start Here | Key Concepts |
 |------|-----------|--------------|
 | **Build an agent** | [Agent Execution](/openwiki/workflows/agent-execution.md) | create_agent, AgentState, middleware composition, graph execution |
-| **Add a new LLM provider** | [Partner Pattern](/openwiki/integrations/partner-pattern.md) | ChatModel impl, message conversion, provider registration, standard tests |
+| **Add a new LLM provider** | [Partner Pattern](/openwiki/integrations/partner-pattern.md) | ChatModel impl, message conversion, block translators, provider registration, standard tests |
 | **Integrate OpenAI (ChatGPT, o1, etc.)** | [OpenAI Integration](/openwiki/integrations/openai-provider.md) | ChatOpenAI, Responses API, vision, streaming, tool calling, Azure |
 | **Understand the architecture** | [Architecture Overview](/openwiki/architecture.md) | Three-layer design, dependency flow, core vs. orchestration vs. partners |
 | **Work with chat models** | [Chat Models](/openwiki/concepts/chat-models.md) | BaseChatModel protocol, streaming, tool binding, structured output |
 | **Initialize models dynamically** | [Model Initialization](/openwiki/reference/model-initialization.md) | init_chat_model factory, provider:model syntax, fallback chains |
 | **Compose components (chains, pipelines)** | [Runnables](/openwiki/concepts/runnables.md), [Composability](/openwiki/reference/composability.md) | Runnable protocol, \| operator, branching, retry, fallback |
 | **Work with tools** | [Tools](/openwiki/concepts/tools.md) | BaseTool, schema generation, tool calling, result handling |
-| **Stream responses** | [Streaming](/openwiki/streaming.md) | Token-by-token output, streaming across components |
+| **Stream responses** | [Streaming](/openwiki/reference/streaming.md) | Token-by-token output, streaming across components |
 | **Enforce response formats** | [Structured Output](/openwiki/reference/structured-output.md) | JSON schemas, response validation, typed outputs |
-| **Write middleware** | [Middleware](/openwiki/reference/middleware.md) | Middleware types, composition, custom hooks |
+| **Write middleware** | [Middleware](/openwiki/workflows/middleware.md) | Middleware types, composition, custom hooks, provider-specific middleware |
+| **Handle content block conversion** | [Messages](/openwiki/concepts/messages.md) | Block translators, provider-specific translation, content blocks, message types |
 | **Trace agent execution** | [Agent Execution](/openwiki/workflows/agent-execution.md) | Runtime lifecycle, loop control, state transitions |
 | **Add observability** | [Callbacks](/openwiki/concepts/callbacks.md) | Callback manager, LangSmith integration, logging |
 | **Write unit/integration tests** | [Unit Testing](/openwiki/testing/unit-tests.md), [Integration Testing](/openwiki/testing/integration-tests.md) | Test structure, fixtures, mocking, VCR cassettes |
 | **Work with prompts** | [Prompts](/openwiki/concepts/prompts.md) | Templates, few-shot, variables, image handling |
-| **Understand message types** | [Messages](/openwiki/concepts/messages.md) | AIMessage, ToolMessage, content blocks, provider conversion |
+| **Understand message types** | [Messages](/openwiki/concepts/messages.md) | AIMessage, ToolMessage, content blocks, provider conversion, block translators |
 | **Use Model Context Protocol** | [MCP Integration](/openwiki/integrations/mcp-integration.md) | MCP servers, tool adapters, elicitation |
 | **Reference all file paths** | [Source Map](/openwiki/source-map.md) | Concept-to-path lookup table, directory structure |
 | **Check CI/CD workflows** | [CI/CD Workflows](/openwiki/operations/ci-workflows.md) | GitHub Actions, testing, linting, release process |
@@ -271,6 +276,7 @@ core/
 ├── langchain_core/
 │   ├── language_models/  # BaseChatModel and language model contracts
 │   ├── messages/         # Message types and content blocks
+│   │   └── block_translators/  # Provider-specific content translation
 │   ├── runnables/        # Runnable protocol and operators
 │   ├── tools/            # BaseTool and tool utilities
 │   ├── prompts/          # Prompt templates and few-shot
@@ -297,7 +303,7 @@ langchain_v1/
 ├── langchain/
 │   ├── agents/
 │   │   ├── factory.py    # create_agent function
-│   │   ├── middleware/   # Pluggable middleware hooks
+│   │   ├── middleware/   # Pluggable middleware hooks and composition
 │   │   └── structured_output.py # Response schema
 │   ├── chat_models/
 │   │   └── base.py       # init_chat_model factory
@@ -314,6 +320,7 @@ langchain_v1/
 ```
 partners/
 ├── anthropic/            # ChatAnthropic (Claude)
+│   └── middleware/       # Anthropic-specific middleware (pause_turn, prompt_caching, etc.)
 ├── chroma/               # Chroma vector store
 ├── deepseek/             # ChatDeepSeek
 ├── exa/                  # Exa search integration
@@ -339,7 +346,8 @@ provider/
 │   ├── __init__.py       # Exports ChatModel class
 │   ├── chat_models/
 │   │   └── base.py       # ChatModel implementation
-│   └── data/             # Model profiles
+│   ├── data/             # Model profiles
+│   └── middleware/       # (Optional) Provider-specific middleware
 ├── tests/
 │   ├── unit_tests/       # Standard tests + custom
 │   └── integration_tests/
@@ -356,7 +364,7 @@ Some providers (like OpenAI) support advanced API modes—see [OpenAI Integratio
 
 Decide what you want to work on using the [Quick Navigation](#quick-navigation-to-major-areas) table above. For first-time contributors:
 - **Easy**: Add a test, fix a type error, improve documentation
-- **Medium**: Add a new middleware hook, extend a tool interface
+- **Medium**: Add a new middleware hook, extend a tool interface, register a block translator
 - **Hard**: Add a new provider integration (follow [Partner Pattern](/openwiki/integrations/partner-pattern.md))
 
 ### 2. Read the Contributing Guide

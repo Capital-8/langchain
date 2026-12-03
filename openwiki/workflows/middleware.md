@@ -1,7 +1,7 @@
 ---
 type: "Workflow"
 title: "Middleware: Intercepting and Modifying Execution"
-description: "Middleware composability in LangChain agents: request/response interceptors that modify model execution, validate inputs, cache prompts, and add features. Covers composition order, writing custom middleware, and partner-specific middleware."
+description: "Middleware composability in LangChain agents: request/response interceptors that modify model execution, validate inputs, cache prompts, handle paused turns, and add features. Covers composition order, writing custom middleware, Anthropic pause_turn middleware, and partner-specific middleware."
 tags: ["agents", "middleware", "composition", "hooks", "extensibility", "request-handling", "validation", "feature-composition"]
 sources:
   - id: openwiki-source-07e634f5cd5f00c636010306
@@ -18,12 +18,14 @@ sources:
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/bash.py
   - id: openwiki-source-c0cf139319b8143cbff81996
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/file_search.py
+  - id: openwiki-source-ad44edf4e80546fdb276644b
+    resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py
   - id: openwiki-source-c62e502917422540257fa9b7
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/prompt_caching.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-06T08:17:28.425Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-18T08:17:15.497Z
+    at: 2026-12-03T08:22:08.529Z
 ---
 
 # Middleware: Intercepting and Modifying Execution
@@ -761,6 +763,69 @@ Beyond the core LangChain middleware, partners like Anthropic provide specialize
 ### Anthropic Middleware
 
 The `langchain_anthropic` package provides middleware for Anthropic's Claude models:
+
+#### `AnthropicPauseTurnMiddleware`
+
+Automatically handles Anthropic's `pause_turn` stop reason, which occurs when Claude pauses long-running server tool executions. This middleware detects paused turns and automatically sends continuation requests until the turn completes or reaches a limit.
+
+**When to use:** Agents using Anthropic's server tools (web search, web fetch, code execution) that may pause within a single turn. Without this middleware, paused turns would appear as final responses and the agent loop would exit prematurely.
+
+```python
+from langchain_anthropic import ChatAnthropic
+from langchain_anthropic.middleware import AnthropicPauseTurnMiddleware
+from langchain.agents import create_agent
+
+agent = create_agent(
+    model=ChatAnthropic(model="claude-sonnet-5-5", reuse_last_container=True),
+    tools=[{"type": "web_search_20260209", "name": "web_search"}],
+    middleware=[AnthropicPauseTurnMiddleware(max_continuations=5)],
+)
+
+# The agent now handles paused turns transparently
+result = agent.invoke({"messages": [HumanMessage("Search for recent AI breakthroughs")]})
+```
+
+**Key features:**
+- **Automatic continuation**: Implements `wrap_model_call` to detect `pause_turn` stop reason via `response_metadata.finish_state == "suspended"` and `model_provider == "anthropic"`.
+- **Configurable limit**: `max_continuations` parameter (default: 5) controls maximum continuation attempts. Exceeding this raises `PauseTurnLimitExceededError` with partial responses.
+- **Response tracking**: Collects all paused and final responses, maintaining conversation continuity by passing previous responses back unchanged in each continuation.
+- **Async/sync support**: Provides both `wrap_model_call` and `awrap_model_call` with identical logic.
+- **Trace policy**: Sets `trace_policy = TracePolicy(process_inputs=omit_payload)` to omit message payloads from observability (optional optimization for large conversations).
+- **Non-Anthropic pass-through**: Only pauses with Anthropic models; non-Anthropic responses pass through unchanged.
+
+**Example: Handling the limit exception**
+
+```python
+from langchain_anthropic.middleware import AnthropicPauseTurnMiddleware, PauseTurnLimitExceededError
+
+middleware = [AnthropicPauseTurnMiddleware(max_continuations=3)]
+
+try:
+    result = agent.invoke({"messages": [HumanMessage("Complex search")]})
+except PauseTurnLimitExceededError as e:
+    # e.max_continuations = 3
+    # e.messages = [paused_1, paused_2, paused_3] (responses so far)
+    print(f"Turn still paused after {e.max_continuations} continuations")
+    print(f"Partial responses: {e.messages}")
+```
+
+**Composing with other Anthropic middleware:**
+
+```python
+from langchain_anthropic.middleware import (
+    AnthropicPauseTurnMiddleware,
+    AnthropicPromptCachingMiddleware,
+    ClaudeBashToolMiddleware,
+)
+
+middleware = [
+    AnthropicPauseTurnMiddleware(max_continuations=5),
+    AnthropicPromptCachingMiddleware(ttl="5m"),
+    ClaudeBashToolMiddleware(),
+]
+
+agent = create_agent(model, tools=[], middleware=middleware)
+```
 
 #### `AnthropicPromptCachingMiddleware`
 

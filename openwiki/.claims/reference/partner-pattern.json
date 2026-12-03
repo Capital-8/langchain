@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9eca543385c8353a01400f9c56c2005f69be1d60d89784548e1bbea63c850479",
+  "pageVersion": "sha256:673f8fcc4635aab718da8eecc49178003646db09271685c33acf7f23526d0fc3",
   "claims": [
     {
       "id": "claim_3ad3740cfbd545d8ba64cdf277cd6364",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/chat_models.py",
-          "version": "repo-file-v1:sha256:f59bbd96b6c71b76e172880073bb46ed612d2dcba29ceee5b8c8c3b88a580add"
+          "version": "repo-file-v1:sha256:37e7a6068fc2cd3ca710cd0a38768476ce24176473d463d931c07052e103585c"
         },
         {
           "resource": "repo://libs/partners/openai/langchain_openai/chat_models/__init__.py",
@@ -50,7 +50,7 @@
       "evidence": [
         {
           "resource": "repo://libs/partners/openai/langchain_openai/data/_profiles.py",
-          "version": "repo-file-v1:sha256:274a59ae920de58079fcfaf7cd8c0f2871fc26861143c0a435be57801c80c42e"
+          "version": "repo-file-v1:sha256:25ee95cdcab909cd859b0e4fea54b624c5edd816b52c0b1cb464ce5830d554f9"
         },
         {
           "resource": "repo://libs/partners/openai/langchain_openai/data/profile_augmentations.toml",
@@ -61,6 +61,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-02T08:22:09.653Z"
+    "at": "2026-12-03T08:22:08.529Z"
   }
 }

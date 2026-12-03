@@ -14,8 +14,6 @@ sources:
     resource: repo://libs/core/langchain_core/messages/block_translators/anthropic.py
   - id: openwiki-source-ad04883edeb0ba80d9ebcb7e
     resource: repo://libs/core/langchain_core/messages/block_translators/langchain_v0.py
-  - id: openwiki-source-ac2e0f8b0fb1cb3b223672b7
-    resource: repo://libs/core/langchain_core/messages/block_translators/openai.py
   - id: openwiki-source-fc874ddb29b9c5840565397f
     resource: repo://libs/core/langchain_core/messages/content.py
   - id: openwiki-source-8bb392f5dbc1fe7faaf52430
@@ -28,10 +26,10 @@ sources:
     resource: repo://libs/core/langchain_core/messages/tool.py
   - id: openwiki-source-498a9586e021b126ab8a8b42
     resource: repo://libs/core/langchain_core/messages/utils.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+    at: 2026-12-03T08:22:08.529Z
 ---
 
 ## Overview
@@ -322,22 +320,63 @@ def content_blocks(self) -> list[types.ContentBlock]:
 
 ## Block Translators: Adapting to Provider Formats
 
-**Location**: `repo://libs/core/langchain_core/messages/block_translators/__init__.py` and provider modules
+**Location**: `repo://libs/core/langchain_core/messages/block_translators/` (all provider modules)
 
 Block translators convert between LangChain's standard blocks and provider-specific formats. Each provider module registers translator functions that are invoked when accessing `AIMessage.content_blocks` if `response_metadata["model_provider"]` matches.
 
-### Registration System
+### Translation Flow and Architecture
 
-**`register_translator`** and **`get_translator`**:
-```python
-def register_translator(
-    provider: str,
-    translate_content: Callable[[AIMessage], list[ContentBlock]],
-    translate_content_chunk: Callable[[AIMessageChunk], list[ContentBlock]],
-) -> None
+When accessing `content_blocks` on an `AIMessage` or `AIMessageChunk`:
+
+```mermaid
+flowchart TD
+    Access["Access message.content_blocks property"] --> Check{"Check output_version == v1?"}
+    Check -->|Yes and content is list| Return["Return content as-is"]
+    Check -->|No| Provider{"Check model_provider in response_metadata?"}
+    Provider -->|Provider set| GetTrans["Get translator from PROVIDER_TRANSLATORS"]
+    GetTrans --> TransExists{"Translator registered?"}
+    TransExists -->|Yes| CallTrans["Call translator['translate_content'] or translate_content_chunk"]
+    CallTrans --> TransResult["Return translated standard blocks"]
+    TransExists -->|No| FallBack["Use best-effort parsing"]
+    Provider -->|No provider| FallBack
+    FallBack --> ParseBlocks["Parse content to ContentBlocks"]
+    ParseBlocks --> ToolCalls["Append tool_calls from message fields"]
+    ToolCalls --> Reasoning["Extract reasoning from additional_kwargs"]
+    Reasoning --> Final["Return final block list"]
+    TransResult --> Final
 ```
 
-Translators are stored in `PROVIDER_TRANSLATORS` and auto-initialized on module load via `_register_translators()`.
+Translation flow for `content_blocks` property: provider-agnostic access initiates translator dispatch, provider-specific conversion, and fallback best-effort parsing.
+
+### Registration System
+
+The block translator registry system uses a centralized `PROVIDER_TRANSLATORS` dict and auto-initialization on module load.
+
+**`PROVIDER_TRANSLATORS`** (`repo://libs/core/langchain_core/messages/block_translators/__init__.py#L23-L36`):
+```python
+PROVIDER_TRANSLATORS: dict[str, dict[str, Callable[..., list[types.ContentBlock]]]] = {}
+```
+Maps provider names (e.g., `'openai'`, `'anthropic'`) to a dictionary with:
+- `'translate_content'`: Function to translate `AIMessage` content
+- `'translate_content_chunk'`: Function to translate `AIMessageChunk` content
+
+**`register_translator(provider, translate_content, translate_content_chunk)`** (`repo://libs/core/langchain_core/messages/block_translators/__init__.py#L39-L54`):
+Registers translator functions in `PROVIDER_TRANSLATORS`. Called by each provider module's `_register_<provider>_translator()` function.
+
+**`get_translator(provider)`** (`repo://libs/core/langchain_core/messages/block_translators/__init__.py#L57-L77`):
+Retrieves the translator dict for a provider. Handles hyphen-to-underscore translation (e.g., `'google-genai'` matches `'google_genai'` for LangChain.js compatibility).
+
+**Auto-registration** (`repo://libs/core/langchain_core/messages/block_translators/__init__.py#L80-L119`):
+The `_register_translators()` function is called at module import time, registering translators from:
+- `anthropic.py` → Anthropic API format
+- `openai.py` → OpenAI Chat Completions format
+- `bedrock.py` → AWS Bedrock classic format
+- `bedrock_converse.py` → AWS Bedrock Converse format
+- `google_genai.py` → Google GenAI format
+- `google_vertexai.py` → Google VertexAI format
+- `groq.py` → Groq API format
+
+External integrations can call `register_translator()` at runtime to add their own providers.
 
 ### Key Translators
 
@@ -349,10 +388,26 @@ Handles Chat Completions format:
 - `convert_to_openai_image_block()` and `convert_to_openai_data_block()` are public utilities used by models and integrations.
 
 **Anthropic** (`repo://libs/core/langchain_core/messages/block_translators/anthropic.py`)  
-Handles Anthropic's format:
-- Converts `document` blocks (with `source` field specifying type: `base64`, `url`, `file`, or `text`) to standard file/plaintext blocks.
-- Converts `image` blocks with various source types to `ImageContentBlock`.
-- Populates `extras` with provider-specific fields like `cache_control`.
+Handles Anthropic's format and converts via `_convert_to_v1_from_anthropic_input()`:
+
+- **Document blocks**: Converts Anthropic `document` blocks (with `source` field specifying type: `"base64"`, `"url"`, `"file"`, or `"text"`) to standard `FileContentBlock` or `PlainTextContentBlock`:
+  - `source: {"type": "base64", "data": "...", "media_type": "..."}` → `FileContentBlock` with `base64` and `mime_type`
+  - `source: {"type": "url", "url": "..."}` → `FileContentBlock` with `url`
+  - `source: {"type": "file", "file_id": "..."}` → `FileContentBlock` with `file_id`
+  - `source: {"type": "text", "data": "..."}` → `PlainTextContentBlock` with `text`
+
+- **Image blocks**: Converts Anthropic `image` blocks with source types to `ImageContentBlock`:
+  - `source: {"type": "base64", "data": "...", "media_type": "..."}` → `ImageContentBlock` with `base64` and `mime_type`
+  - `source: {"type": "url", "url": "..."}` → `ImageContentBlock` with `url`
+  - `source: {"type": "file", "file_id": "..."}` → `ImageContentBlock` with `file_id`
+
+- **Tool use blocks**: Converts Anthropic `tool_use` blocks to `ToolCall` blocks, handling both streaming chunks and complete calls.
+
+- **Server-side tool calls**: Converts `server_tool_use` blocks (web search, code execution) to `ServerToolCall` blocks.
+
+- **Thinking/reasoning**: Converts Anthropic `thinking` blocks to `ReasoningContentBlock`.
+
+- **Extras population**: Populates `extras` field with provider-specific metadata like `cache_control`.
 
 **Google GenAI and Google VertexAI**  
 Convert Google's format blocks to standard types.
@@ -364,17 +419,29 @@ Convert AWS Bedrock format blocks to standard types.
 Handles Groq's API response format.
 
 **LangChain v0 (Backward Compatibility)** (`repo://libs/core/langchain_core/messages/block_translators/langchain_v0.py`)  
-Parses legacy `source_type`-based blocks (e.g., `{"type": "image", "source_type": "url", "url": "..."}`) into v1 blocks. This ensures old code that constructs messages with v0 block format still works.
+Parses legacy `source_type`-based blocks into v1 blocks. Recognizes and converts:
+- `{"type": "image", "source_type": "url", "url": "..."}` → v1 `ImageContentBlock`
+- `{"type": "image", "source_type": "base64", "data": "...", "mime_type": "..."}` → v1 `ImageContentBlock`
+- `{"type": "image", "source_type": "id", "id": "..."}` → v1 `ImageContentBlock` with `file_id`
+- Similar conversions for `audio` and `file` types
 
-**Auto-registration**: All translators are auto-initialized when the `block_translators` module loads via `_register_translators()`, which is called at module import time. External integrations can call `register_translator()` to add their own provider translators at runtime.
+This ensures old code that constructs messages with v0 block format still works correctly. The `_convert_v0_multimodal_input_to_v1()` function is applied as part of the `content_blocks` parsing pipeline (via `BaseMessage.content_blocks`) and handles:
+- Detection of v0 blocks by presence of `source_type` field
+- Extraction of v0-specific fields (`url`, `data`, `id`)
+- Preservation of unknown keys as `extras` to avoid data loss
+- Graceful fallback to `non_standard` blocks for malformed content
 
-### Translation Flow in `content_blocks`
+### Fallback Parsing Steps
 
-When `AIMessage.content_blocks` is accessed:
-1. Check `response_metadata["output_version"]` for `"v1"` (already normalized, short-circuit).
-2. Attempt provider-specific translation if `response_metadata["model_provider"]` is set.
-3. Fall back to `BaseMessage.content_blocks` best-effort parsing.
-4. For `AIMessage` specifically, append any tool calls not already in content and extract reasoning from kwargs.
+When `content_blocks` is accessed on `BaseMessage` without a registered provider translator, the best-effort parsing attempts conversion through these steps in order (`repo://libs/core/langchain_core/messages/base.py#L251-L258`):
+
+1. **v0 blocks** (`_convert_v0_multimodal_input_to_v1`): LangChain v0 legacy format
+2. **Chat Completions** (`_convert_to_v1_from_chat_completions_input`): OpenAI Chat Completions format
+3. **Anthropic input** (`_convert_to_v1_from_anthropic_input`): Anthropic content blocks
+4. **Google GenAI** (`_convert_to_v1_from_genai_input`): Google GenAI format
+5. **Bedrock Converse** (`_convert_to_v1_from_converse_input`): AWS Bedrock Converse format
+
+Non-standard blocks that fail all parsing steps remain as `{"type": "non_standard", "value": {...}}`.
 
 ## Message Manipulation Utilities
 
@@ -499,114 +566,4 @@ The `extras` field in content blocks allows provider metadata without breaking s
         "cache_control": {"type": "ephemeral"},  # Anthropic
     },
 }
-```
-
-This approach maintains type safety while supporting emerging provider capabilities.
-
-## Message Versioning and Backward Compatibility
-
-LangChain v1.0 introduced the v1 content block format, superseding the v0 `source_type` style. The system handles both transparently:
-
-### v0 Block Recognition and Conversion
-
-**LangChain v0 blocks** (e.g., `{"type": "image", "source_type": "url", "url": "..."}`) are detected by the presence of a `source_type` field. During `content_blocks` normalization:
-1. v0 blocks are initially wrapped as `{"type": "non_standard", "value": ...}`.
-2. The `_convert_v0_multimodal_input_to_v1()` parser unpacks them into v1 format.
-3. The block is then processed as a standard v1 block.
-
-### Provider-Specific Block Unpacking
-
-Raw provider blocks (e.g., OpenAI's `{"type": "image_url", "image_url": {"url": "..."}}`) are wrapped as non-standard during initial parsing. Provider-specific translators (registered via `PROVIDER_TRANSLATORS`) then unpack them into standard types during `content_blocks` property access.
-
-### Output Version Tracking
-
-The `response_metadata["output_version"]` field signals content normalization status:
-- **`"v1"`**: Content is already normalized to v1 blocks (list of standard dicts). The `content_blocks` property returns content directly without re-parsing when:
-  - `output_version == "v1"` **and** `content` is a list (not a string)
-  - This short-circuit optimization avoids redundant parsing for model responses that already conform to v1 format.
-- **`None` or absent**: Content requires normalization via provider translators and fallback parsing.
-
-For `AIMessageChunk`, the v1 short-circuit is especially critical: even if `output_version="v1"`, if `content` is a string (e.g., text-only streaming), the content falls through to the provider translator to build `ContentBlock` dicts from `tool_call_chunks`.
-
-## Example Workflows
-
-### Sending a Multimodal Message
-
-```python
-from langchain_core.messages import HumanMessage, create_text_block, create_image_block
-
-message = HumanMessage(
-    content_blocks=[
-        create_text_block("Describe this chart."),
-        create_image_block(url="https://example.com/chart.png", mime_type="image/png"),
-    ]
-)
-
-# Access text
-print(message.text)  # "Describe this chart."
-
-# Get normalized blocks
-for block in message.content_blocks:
-    print(block["type"])  # "text", "image"
-```
-
-### Handling Tool Calls from a Model
-
-```python
-ai_msg = model.invoke([...])
-# ai_msg.tool_calls = [
-#     {"type": "tool_call", "id": "call_1", "name": "search", "args": {"query": "..."}},
-# ]
-
-for tool_call in ai_msg.tool_calls:
-    result = invoke_tool(tool_call["name"], tool_call["args"])
-    tool_response = ToolMessage(
-        content=str(result),
-        tool_call_id=tool_call["id"],
-    )
-```
-
-### Streaming and Chunk Aggregation
-
-```python
-chunks = []
-for chunk in model.stream(input_msg):
-    chunks.append(chunk)
-    print(f"Received: {chunk.content}")
-
-# Aggregate all chunks
-final = chunks[0]
-for chunk in chunks[1:]:
-    final = final + chunk
-
-# final.tool_calls are now complete (parsed from tool_call_chunks)
-```
-
-### Using Block Translators
-
-Block translators are invoked transparently when a model sets `response_metadata["model_provider"]`:
-
-```python
-# OpenAI model
-ai_msg = openai_model.invoke(msg)
-# response_metadata contains model_provider="openai"
-
-blocks = ai_msg.content_blocks
-# If content is from OpenAI's API, translator converts image_url → ImageContentBlock
-```
-
-Custom provider integrations can register their own translator:
-
-```python
-from langchain_core.messages.block_translators import register_translator
-
-def my_translate_content(msg: AIMessage) -> list[ContentBlock]:
-    # Custom logic
-    pass
-
-def my_translate_content_chunk(chunk: AIMessageChunk) -> list[ContentBlock]:
-    # Custom logic
-    pass
-
-register_translator("my_provider", my_translate_content, my_translate_content_chunk)
 ```

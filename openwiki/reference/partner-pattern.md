@@ -20,10 +20,10 @@ sources:
     resource: repo://libs/partners/openai/tests/unit_tests/chat_models/test_base_standard.py
   - id: openwiki-source-4065d8687d2708ee826c7818
     resource: repo://libs/partners/openai/tests/unit_tests/chat_models/test_responses_standard.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-25T08:17:23.842Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-02T08:22:09.653Z
+    at: 2026-12-03T08:22:08.529Z
 ---
 
 # Partner Pattern Reference
@@ -296,18 +296,59 @@ provider = "openai"
 image_url_inputs = true
 tool_choice = true
 
-[overrides."model-id"]
-# Model-specific overrides
-max_input_tokens = 128000
-reasoning_effort_levels = ["none", "low", "medium", "high"]
+[overrides."gpt-5"]
+# Model-specific overrides with extended reasoning support
+max_input_tokens = 272000
+reasoning_effort_levels = ["minimal", "low", "medium", "high"]
+reasoning_effort_default = "medium"
+mid_conversation_system_messages = true
+mid_conversation_tools = true
+
+[overrides."gpt-4.1"]
+# Legacy model with standard reasoning levels
+reasoning_effort_levels = ["low", "medium", "high"]
 mid_conversation_system_messages = true
 ```
+
+Profile augmentation reference examples (Anthropic):
+
+```toml
+provider = "anthropic"
+
+[overrides]
+# Provider-level defaults for all models
+tool_call_streaming = true
+structured_output = false
+
+[overrides."claude-opus-4-8"]
+# Advanced model with full feature support
+structured_output = true
+reasoning_effort_levels = ["low", "medium", "high", "xhigh", "max"]
+reasoning_effort_default = "high"
+mid_conversation_system_messages = true
+mid_conversation_tools = true
+```
+
+Reference: [repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml](repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml)
+
+Profile Field Definitions:
+
+- **`reasoning_effort_levels`**: Array of supported effort levels for reasoning (models like o1, Claude Opus support variable reasoning)
+- **`reasoning_effort_default`**: Default effort level if not specified
+- **`mid_conversation_system_messages`**: Whether the model supports system messages at any point in conversation (not just first message)
+- **`mid_conversation_tools`**: Whether the model supports adding/modifying tool definitions mid-conversation
+- **`structured_output`**: Whether the model natively supports structured output generation
+- **`tool_choice`**: Whether the model supports forcing/disabling tool calls
+- **`tool_call_streaming`**: Whether tool call arguments stream incrementally
+
+Checklist for `profile_augmentations.toml`:
 
 - [ ] Define provider name
 - [ ] Add provider-level overrides for capability defaults across models
 - [ ] Model-specific entries for unique configurations (e.g., different reasoning levels)
-- [ ] Include `reasoning_effort_levels` for models with reasoning features
+- [ ] Include `reasoning_effort_levels` and `reasoning_effort_default` for models with reasoning features
 - [ ] Include `mid_conversation_system_messages` and `mid_conversation_tools` for models supporting these features
+- [ ] Set accurate `structured_output` and `tool_choice` flags per model
 
 ## Error Handling Mapping
 
@@ -337,6 +378,75 @@ except provider_sdk.APIError as e:
 ```
 
 Reference: [repo://libs/partners/openai/langchain_openai/chat_models/base.py#L54-L64](repo://libs/partners/openai/langchain_openai/chat_models/base.py#L54-L64)
+
+## Middleware Integration (Optional)
+
+Provider-specific middleware extends LangChain agent capabilities with provider-native features. If your provider supports custom middleware for tools, caching, or advanced workflows, add middleware implementations to extend the agent framework.
+
+### Middleware Structure
+
+Middleware inherits from `langchain.agents.middleware.types.AgentMiddleware` and implements model request/response wrapping:
+
+```python
+from langchain.agents.middleware.types import AgentMiddleware, ModelRequest, ModelResponse
+
+class ProviderFeatureMiddleware(AgentMiddleware):
+    """Middleware for provider-specific features."""
+    
+    @property
+    def state_schema(self) -> type:
+        """Return Pydantic model for state schema."""
+        return YourStateModel
+    
+    @property
+    def tools(self) -> list[BaseTool]:
+        """Return tools provided by this middleware."""
+        return [your_tool]
+    
+    def wrap_model_call(
+        self, 
+        request: ModelRequest, 
+        handler: Callable[[ModelRequest], ModelResponse]
+    ) -> ModelResponse:
+        """Synchronous model call wrapper."""
+        # Augment request with provider-specific data
+        # Call handler with modified request
+        # Post-process response before returning
+        return handler(request)
+    
+    async def awrap_model_call(
+        self, 
+        request: ModelRequest, 
+        handler: Callable[[ModelRequest], Awaitable[ModelResponse]]
+    ) -> ModelResponse:
+        """Asynchronous model call wrapper."""
+        # Async variant of wrap_model_call
+        return await handler(request)
+```
+
+### Anthropic Middleware Examples
+
+Anthropic provides several reference middleware implementations in `/libs/partners/anthropic/langchain_anthropic/middleware/`:
+
+- **`AnthropicPauseTurnMiddleware`**: Handles `pause_turn` continuation responses, allowing agents to pause multi-step operations and resume later
+- **`AnthropicPromptCachingMiddleware`**: Manages prompt caching headers for cost-effective repeated prompts
+- **`StateClaudeTextEditorMiddleware` / `StateClaudeMemoryMiddleware`**: Provide stateful file editing and memory management tools using Anthropic's native tool format
+- **`ClaudeBashToolMiddleware`**: Integrates Anthropic's native bash execution tool
+- **`StateFileSearchMiddleware`**: Adds glob and grep search tools for file discovery in state
+
+Reference: [repo://libs/partners/anthropic/langchain_anthropic/middleware/](repo://libs/partners/anthropic/langchain_anthropic/middleware/)
+
+### Middleware Integration Checklist
+
+- [ ] **Identify provider-specific features** that could benefit agents (caching, native tools, continuations, etc.)
+- [ ] **Create middleware module** at `langchain_provider_name/middleware/`
+- [ ] **Inherit from `AgentMiddleware`** and implement required properties/methods
+- [ ] **Implement `wrap_model_call()` and `awrap_model_call()`** for sync and async support
+- [ ] **Define state schema** via `state_schema` property if middleware manages state
+- [ ] **Provide tools** via `tools` property if middleware adds agent capabilities
+- [ ] **Export middleware classes** in `langchain_provider_name/__init__.py` for public API
+- [ ] **Add unit tests** in `tests/unit_tests/middleware/test_*.py`
+- [ ] **Document usage examples** in middleware docstrings and `README.md`
 
 ## Integration Checklist (Complete)
 
@@ -380,7 +490,16 @@ Reference: [repo://libs/partners/openai/langchain_openai/chat_models/base.py#L54
 - [ ] Set pricing information
 - [ ] Set context windows and token limits
 
-### Step 6: Testing
+### Step 6: Middleware (If Applicable)
+- [ ] Identify provider-specific features suitable for middleware
+- [ ] Create `langchain_provider_name/middleware/` module
+- [ ] Implement custom middleware classes inheriting from `AgentMiddleware`
+- [ ] Add `wrap_model_call()` and `awrap_model_call()` methods
+- [ ] Define `state_schema` and `tools` properties if needed
+- [ ] Create `tests/unit_tests/middleware/test_*.py` for each middleware
+- [ ] Export middleware in main `__init__.py`
+
+### Step 7: Testing
 - [ ] Create `tests/unit_tests/chat_models/test_standard.py`
   - [ ] Inherit from `ChatModelUnitTests`
   - [ ] Provide `chat_model_class` property
@@ -392,14 +511,14 @@ Reference: [repo://libs/partners/openai/langchain_openai/chat_models/base.py#L54
 - [ ] Run `make lint` (ruff) successfully
 - [ ] Run `make type-check` (mypy) successfully
 
-### Step 7: Documentation & Build
+### Step 8: Documentation & Build
 - [ ] Create `README.md` with usage examples
 - [ ] Create `Makefile` with standard targets (test, lint, type-check)
 - [ ] Add `LICENSE` (MIT)
 - [ ] Create `uv.lock` by running `uv lock`
 - [ ] Test installation: `pip install -e .`
 
-### Step 8: Registration (Optional)
+### Step 9: Registration (Optional)
 - [ ] Add provider to `init_chat_model` factory registry if needed
 - [ ] Update monorepo documentation
 

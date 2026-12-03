@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5145a598e539079ae967593948177c42b68acee3b24647ff1fad0b3222d10159",
+  "pageVersion": "sha256:eb89bb98dc5dd211de9057fdb75587f23d7f1a74cc134e34a7afa1d0ce1c250c",
   "claims": [
     {
       "id": "claim_e7c4f3b3322d4e87af9595005d380245",
@@ -196,15 +196,15 @@
     },
     {
       "id": "claim_252efe1f14534d3ab2b3c6eb892d4efa",
-      "statement": "Provider-specific block translators are registered in PROVIDER_TRANSLATORS dict, mapping provider names to translator functions that convert AIMessage content from provider-specific formats to standard ContentBlock objects; when no translator is available, best-effort parsing is used.",
+      "statement": "Block translators are registered in PROVIDER_TRANSLATORS dict, mapping provider names to translator function pairs (translate_content for AIMessage and translate_content_chunk for AIMessageChunk); when response_metadata[model_provider] is set, the corresponding translator is invoked to convert provider-specific response formats to standard ContentBlock objects, with fallback to best-effort parsing if translator unavailable or raises NotImplementedError.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/messages/ai.py#L258-L272",
-          "version": "repo-lines-v1:sha256:4077f53f00a273fc5e55c7a453a7883fe3d3ccdbc0ec5ee28728a27228816965:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZGRhZjlmZjU3ZmM2ODNjMTBjNjk4ZWFmMGMyOTA3MmEyZWVkMDliYmE4NDc0MjJjZjVjZDY1MmJjYzVmYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWQ1ODQ4ODUwNDI2ZjkzN2Y3MTBlNjZkMDZhOTNiYzE2MjEzZmJiMzMzMGQwNzBhY2ZhZGUxNTE1MWE1YTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNmE3OTVhYWQzNTU5M2JhNzA2MGMyY2I0Y2Q0NTMzNTgzMzUyNzVjYjIwZDUyZWY3MDc5MDM4ZGIwZmQ0ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MjU3ZmY1MmNiMTkyZDE4OTE5YmQ2MWQ3ZWY5NzM2YzE2OTExZGQyMTYzNjE0ZGRkZjEyOTYxNjhiNmNhMDUifQ"
+          "resource": "repo://libs/core/langchain_core/messages/ai.py#L242-L304",
+          "version": "repo-lines-v1:sha256:208010ce60bbc0d99fa6bc3bb69c71f1f0a49dcb80add7e5132cfd51d79ce712:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhY2ExZGNhNzcwZDMzOTU2MDc1NGI3ZmNmNDlhZTNkMjYxZjljNjc2MGU3YjU3YjIyYWY2MTMxM2FjZGVmNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MzcyYjViNGM2ZWYwZWFlMDc5MDJjMWJmMzU4MjkwMzBiYjM4NjU0ZTQwMzczMjdhNmU0YTBmMDNlY2JjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOWU4NTZmNTQxY2Y0MzdlNjI4N2JhMTRkMDg3Yjk5MDg4ZmMzNDU5MmM5YzUzYzdlYjIzOTBjYzRiNWMyMTAifQ"
         },
         {
-          "resource": "repo://libs/core/langchain_core/messages/block_translators/__init__.py#L23-L71",
-          "version": "repo-lines-v1:sha256:40d2d431e12dbba1ba6835d839cb9931a53daaddce09921a04148714ea7233d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjBhODM3M2U2NGFmNjVjYTU0MjcwMWU1NDYzMDgxNjViNzcyODI2YjAyNGVlZGFjYmNjM2JjMzk4N2JkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMTJjNzAxZWY0YTFiYzVjOWQ0MjYyZTAxOWVmNjE3NTkxMGE1MGRkNmRiZjZiZDg5NzA0MjA0YTQyMzJkY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMjE3NmQ4MDYyYjk0ZjMzNDc0OGQyYWRlODBjNDI5MjI4NjNlNThiY2Q4NThkOWJmZDhjYmQ2OWQ2MmRmZjgifQ"
+          "resource": "repo://libs/core/langchain_core/messages/block_translators/__init__.py#L23-L77",
+          "version": "repo-lines-v1:sha256:b5c09c39ef3fe99dbb4007f28e5e2c8d17a1a985bbc9ee3dda6f264ce99c6a55:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjBhODM3M2U2NGFmNjVjYTU0MjcwMWU1NDYzMDgxNjViNzcyODI2YjAyNGVlZGFjYmNjM2JjMzk4N2JkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ODhlZTgwMDM0OWVmZGQ3ZmQ0ZjcyMTA4MjhiNjQwNzMzZjYyMDUyMDIyN2Q5NmFlZmE1YzJmNTcwY2Q1YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMTJjNzAxZWY0YTFiYzVjOWQ0MjYyZTAxOWVmNjE3NTkxMGE1MGRkNmRiZjZiZDg5NzA0MjA0YTQyMzJkY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZWVkOTMyOTg3MmIwMWNiMWVlYTVhMjYxMjQyMzE3YTZjNTYzODBjNjJjNTU5ZGFmMTU2OWM4NDZmZWQwMWMifQ"
         }
       ]
     },
@@ -338,15 +338,15 @@
     },
     {
       "id": "claim_14b8b924fb5648119e9745ecaad5f539",
-      "statement": "Block translators are registered in PROVIDER_TRANSLATORS dict, mapping provider names to translator function pairs (translate_content for AIMessage and translate_content_chunk for AIMessageChunk); when response_metadata[model_provider] is set, the corresponding translator is invoked to convert provider-specific response formats to standard ContentBlock objects, with fallback to best-effort parsing if translator unavailable or raises NotImplementedError.",
+      "statement": "get_translator(provider) retrieves translators from PROVIDER_TRANSLATORS, with hyphenated provider name support: requests for hyphenated names like google-genai automatically resolve to underscore equivalents (google_genai) by replacing hyphens with underscores, enabling cross-language compatibility with LangChain.js.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/messages/ai.py#L242-L304",
-          "version": "repo-lines-v1:sha256:208010ce60bbc0d99fa6bc3bb69c71f1f0a49dcb80add7e5132cfd51d79ce712:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhY2ExZGNhNzcwZDMzOTU2MDc1NGI3ZmNmNDlhZTNkMjYxZjljNjc2MGU3YjU3YjIyYWY2MTMxM2FjZGVmNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MzcyYjViNGM2ZWYwZWFlMDc5MDJjMWJmMzU4MjkwMzBiYjM4NjU0ZTQwMzczMjdhNmU0YTBmMDNlY2JjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOWU4NTZmNTQxY2Y0MzdlNjI4N2JhMTRkMDg3Yjk5MDg4ZmMzNDU5MmM5YzUzYzdlYjIzOTBjYzRiNWMyMTAifQ"
+          "resource": "repo://libs/core/langchain_core/messages/block_translators/__init__.py#L57-L77",
+          "version": "repo-lines-v1:sha256:5752b3bc4a4bb6f140af2c021087d909c5800693a4db1ff082111791521bf076:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZjQxMTExZWZjODZiMGRkYmFkMjk4NjI2MjExZWRiYzVkNzM1ZTcyOWNjZTJjMWZmY2MzMzEzMmJmZDBlNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ODhlZTgwMDM0OWVmZGQ3ZmQ0ZjcyMTA4MjhiNjQwNzMzZjYyMDUyMDIyN2Q5NmFlZmE1YzJmNTcwY2Q1YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZWVkOTMyOTg3MmIwMWNiMWVlYTVhMjYxMjQyMzE3YTZjNTYzODBjNjJjNTU5ZGFmMTU2OWM4NDZmZWQwMWMifQ"
         },
         {
-          "resource": "repo://libs/core/langchain_core/messages/block_translators/__init__.py#L23-L71",
-          "version": "repo-lines-v1:sha256:40d2d431e12dbba1ba6835d839cb9931a53daaddce09921a04148714ea7233d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjBhODM3M2U2NGFmNjVjYTU0MjcwMWU1NDYzMDgxNjViNzcyODI2YjAyNGVlZGFjYmNjM2JjMzk4N2JkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMTJjNzAxZWY0YTFiYzVjOWQ0MjYyZTAxOWVmNjE3NTkxMGE1MGRkNmRiZjZiZDg5NzA0MjA0YTQyMzJkY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMjE3NmQ4MDYyYjk0ZjMzNDc0OGQyYWRlODBjNDI5MjI4NjNlNThiY2Q4NThkOWJmZDhjYmQ2OWQ2MmRmZjgifQ"
+          "resource": "repo://libs/core/tests/unit_tests/messages/block_translators/test_registration.py#L36-L46",
+          "version": "repo-lines-v1:sha256:67d4bcd8131a0d74229609ff1b16f739e4d50331cfb629dbbbe9f0dd2b9b6fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NzEwMWY5MTNmZjAwYjAxYjgzNTA2MjBhZDdkYWQ4N2Y3ZDRjODJhYjMxYzYzYWUyZjhhMjkzZWJlNmM0ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ODA3NzA4ZWJmMDNiYTRiZWNiNjFjYTZlNGNkOGU0YjM0Y2M3ZTM3YzUwZmNkMTRlZjUwODM5ZGE1MDUxZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZGI3ODllYTEzYTdjMjM3MDAxOTM4ZWYxODgzODgwMzJhNjhlNDRhMTg1ZWQ5YzNmNjAwZDM2OWE0YmUyMmQifQ"
         }
       ]
     },
@@ -377,10 +377,44 @@
           "version": "repo-lines-v1:sha256:a14b21ccd35671b3efabbfaf797ba5092f4a0583093bcbfb1f3114ab9316dc82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMzM0Y2ZiZTI3NDA0ZTgxZjI3YWU4MzhiYjg1MTIxNTIxZjBhN2FiYzRhMTRiNTlhNjNjMjZhNzcxNzNhYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNzhhYzVkYTQyOGIxYWE1M2JlNzljNmIzMmQ2NTkxNzAzODdiMWQ0ZWMzZTE3YjNiYzg3NmEzNzQyMjYzZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMDgyOTUzZjZiYmY1YjcyNDc1MmEyOGIyMDNiNmIxNWQ4YzdkNjc0MWUyYWVkMjc4NTUwN2M3NDQ3ZWUxMDIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_a572215ab6b04cd4947ef0b30bb59a88",
+      "statement": "_register_translators() function in block_translators/__init__.py automatically imports all built-in translator modules (openai, anthropic, bedrock, bedrock_converse, google_genai, google_vertexai, groq) on module initialization, triggering their individual registration functions and populating PROVIDER_TRANSLATORS with all built-in providers.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/messages/block_translators/__init__.py#L80-L119",
+          "version": "repo-lines-v1:sha256:fa6d716a80102af30049aad4f4f4d8ac9d217afbe8440793d24c46b98fb049f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWMyZTQ1NzI2N2M1MzJjYmVjMjc0MzJkZjc4OWRiYjc3OWRlMjM4MzMyYzU0OGRhZWExYzkwMDllZGVmNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NDk5OTU3OTM2ZWVmMDI1NzM0ODIwZGY0ZDgxMDZkMzlhMjEwNTkxN2NkMjcxNzc1NjFlZTk4ZDU3YWU2OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwOTkzMjllYTc5NmM2NTZkNmJjY2FjYzY1NGUyZmNlMGJlMGUyYTIzZTk2MDk3NjFiNzJiNWRhOGI0YzYyOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dedd2269953f425496395a21e4e32e38",
+      "statement": "Each translator module (openai.py, anthropic.py, etc.) defines a private _register_<provider>_translator() function that is called at module import time (not inside another function), ensuring the translator is immediately available; the function calls register_translator() to add the translator pair to PROVIDER_TRANSLATORS.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/messages/block_translators/anthropic.py#L567-L579",
+          "version": "repo-lines-v1:sha256:17638b228ac86998a87c81c8b9dd7d733661cad6163bfa9b7b53b0f01de4dc64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZThhZDI0NDU3ZDM5YTAxNjhhOGFiYzY3NGJmY2I2MTVlMjEzNjhlZDM0NTRmNjBiM2NiNDliYjU5MDI1NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMGE1ODVjMmRjMjU4YzdmNDVhYTRkMDg1NDY5MWM4NzVmNzI1NGVmZWVkNjQ5YzYzZWNmYTczMDMxNzZiMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5YzgwYmFiNWRhMDZmOTM3NDU2YTM1ZDEzY2VjOGEwOTI2NjMwNWYzMmM3Y2ZhM2YyN2JiYTQ0YWFlNjY4YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://libs/core/langchain_core/messages/block_translators/openai.py#L1149-L1161",
+          "version": "repo-lines-v1:sha256:fc4243e50db9ca55eecd29ea4b02b82b48fd11906472aa9c67e4fc5203f24107:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZmMwNGM2NjU3ZmE4NjVjNTU1N2JkY2UyZWVkYmY0NjRhODJlMDdlNmY5NGMzZDhlMTExNDFjN2MzNjdmNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YjlkOTUwNTM3YTE4ZDdjYWEwMDhiMGEyMzllZThkNGYzZjc1MzU5YmJiMTRhMzZlMzg5YzE0MjNiMWNjN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZmMxMGJhMzQ0NGZhNDEzZTM5NWYwZGI1MTg3YTUwNjA5ZWEzM2RmYzk2ZWEwNzc5MWUwNzhmNGU1NWMwM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24b5e5bba5394605bea20020e24792ce",
+      "statement": "Unit test test_all_providers_registered validates that all translator modules in block_translators/ (except private modules starting with _ and langchain_v0) are registered in PROVIDER_TRANSLATORS; test_hyphenated_provider_names_resolve validates that hyphenated names resolve correctly to underscore equivalents.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/tests/unit_tests/messages/block_translators/test_registration.py#L13-L50",
+          "version": "repo-lines-v1:sha256:65eaef70f0b74beb7fdc63b32d6df0e8776c1f34dfc1a199422b92ca7e079e04:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZDM2YTFjNzljZmE4NTYxZjM4NGM3MGQ2ZGExYjg2NjkyN2VjYzA0MWM2NTI2MzkyZjJjYjcxOTBhOTMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOGIwMzIxZWU1MmYwNWVhYTE4MGIwNmQ2MWQ4MDlhOWQwZjc3MzE1NGQwY2VkMjExNTA1MDgxNmE2YmEzOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYjZhYTk3Mjg0YzE2NTFmNGY0MjNkZDM2ZmZlN2EwMmU0N2RlMTIzNGZhMDhiYTYwMmZhN2I3YjQwMGM1N2MifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-24T08:17:18.845Z"
+    "at": "2026-12-03T08:22:08.529Z"
   }
 }

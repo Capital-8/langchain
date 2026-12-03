@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:697940a48e638a8a2192152b227abe065aea68b3ea2129b9e08a87123249c545",
+  "pageVersion": "sha256:b1a7cfede7784131c2a360a79e84897ac125d9e815cd96bc80fa7cd7f768aed1",
   "claims": [
     {
       "id": "claim_7c2a1600fd294471a122d693305b38f8",
@@ -52,19 +52,19 @@
     },
     {
       "id": "claim_85d21c6e76354f61b418661763d40524",
-      "statement": "Model profiles are generated from models.dev via the langchain-model-profiles CLI tool and stored in data/_profiles.py with provider-specific capability data (context window, modalities, tool calling, structured output). Profile augmentations can override or extend profiles via profile_augmentations.toml.",
+      "statement": "Model profiles are generated from models.dev via the langchain-model-profiles CLI tool and stored in data/_profiles.py with provider-specific capability data (context window, modalities, tool calling, structured output). Profile augmentations in profile_augmentations.toml can override or extend profiles with LangChain-specific fields including reasoning_effort_levels, reasoning_effort_default, mid_conversation_system_messages, mid_conversation_tools, tool_choice, and context window overrides. These augmentations are merged during profile generation.",
       "evidence": [
         {
-          "resource": "repo://libs/model-profiles/README.md#L35-L43",
-          "version": "repo-lines-v1:sha256:3835ef638527b03dc367ea9a6a760b169e93f3070f7dbf5c990d5a5b029ece02:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEyYmY4MjA3ODQzNjQ2ZDgwMWNlYWEyMjhiZWU3M2JiN2I2ZWFhYjI1YWQzOTIyMzcwMjRlNjNhMjA2YmNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI5NjYyOTcxMTkxZjNmN2QwZTg1YTcyOTU2ZmQ0OTRhZDc0MDBjNWU1M2I4NGQyMzQ2NWY3NjBhZTg2MjgyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5NDZjYzUyMjJhZjMzMDY1ZDc5MzI0ZDZhYjc0NGMwOTRmYzA0MjhlZGIyMDVlMTk3YmJiNzgyZDQ5M2JiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxZGM2NjAxYzdkNmZhNTM2MGEzNGMxOTY2NzBmNDU1ZDA0ZWNjODdhNmEwYmQwNTdmNTU3MWY0Mjc2ZDkwZSJ9"
+          "resource": "repo://libs/model-profiles/pyproject.toml#L23-L31",
+          "version": "repo-lines-v1:sha256:66164d891129897861bd770d3f223292248748a50d78c01d9028d988ca89cf95:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY3ZDQ4YmExNTVhNWQ3MzNjZTNmMWY4NDlhMWZkOGIxYzI4NTI3ZTIwN2Q1MTQ3YjIzMTkxMzVkOWQ5OTllNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZhNGMyYTdkNDNlYmVjZDc5YjYwNjA5NDMyOGRiYzZhNGQwY2U1OWM4ZmI1ODg3Y2U4OWU5MDQ1NDBlMzc4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRmYWFiMzNiMmUzYTUwMTM3NmZlODIxNDNkNzBmNmVkYjMyNWI4YWMzYWI5MDUwYTg0OTgwN2ZmM2FhZGI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0NWU0NTI3YWQ5ZDBmZDQzZjZjZTNjNzAyZDQ3YzIwZDQ5MjZjYzBkNzE0M2FhYzYxOTllMDBiNzM0OWQ0NCJ9"
         },
         {
-          "resource": "repo://libs/partners/anthropic/langchain_anthropic/data/_profiles.py#L18-L90",
-          "version": "repo-lines-v1:sha256:af3c7a0a160d4f8fd4c6210ac8ee661900ec547e53a3e1e2194917f5d00e74c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjhjNmUwNDBmYmYwMjE5YjRhNjczZjNmZTQ2YjBkZDcxMWUzOWRmM2EyOTkzZjVkYjkzZTgzZWNmMTkwZGFlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxZjBjZGI5NzJhN2JmYjdlZDI0NmY5ZmY2NzIzODVlNTVmNDk2OGZjMTEwNDNkYzViNjg0ZDUxZGZhMzFkYmNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NDM2MGU2Zjk5NjhjNzZkNTJhMmE2ZWM5MmFhZGUxMTZkYTNhN2U4NzY2Mzk2NWQ0M2VjYjIwOGQwODExN2YzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjOWMzZmRjMTkyZjY4ZGNlNTg5YmJiNzkwNjhiZGFjMzRjYzc0MzRlODc3N2Q4MjM0ZmViZjFkOTRiM2Y1NGNhIn0"
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/data/_profiles.py#L1-L20",
+          "version": "repo-lines-v1:sha256:509d81c153435824cfcfb265d5ab82f85965d7bbc62bc26a44462fa340f47e34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMzc2OTFhYWUwNGYwNGE4MWY2ODU4YWVlYWFhODEyNGJlMzIxOWE4Y2JlODBlZGIwMDhiNDVmNTBhZmRlNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZDcxMTI2NGQ4YWUzMjU3NDliOTE5NGYwOGVlMzBmYzQyYmM4MTQ2N2U3NWFlOGEyODkzNWNkMGQ0MmM2NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyOGU4MWM3NDc5ODJkZjg5NzVlMTBjNjE4NTkxZTMxMmQ4MWI3ZWMyOGEwZGI4Y2U0MmI4MmJiY2MxMzAwMTMifQ"
         },
         {
-          "resource": "repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml#L1-L60",
-          "version": "repo-lines-v1:sha256:35e6d323b6bcd12e33c612cf13c74628f27ba9553397e667c348b1478d63543f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDM5YTg2ZGFjNGIzYzEzYjk3MWY4YWE2ZDY5NGE0MWRjMzQxZmI3ZTBjNjEzMjMwYmRjNTVhNzIzNGY2MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MGVkZjAzNTQ3NjhkYTM1Mjc4OTk3ZjNjYTVmZjQ5NGExOTM3YTU0MDc0ZmNjOGVjYTY0NTljMTcyZTBkYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MzkxODAwMzc1MGEwOTIxOWY5N2FmZDIzOTc5MTlkNDI3MTc4YWEyMTc2YjYyNDY2NGEwNzE3MDJjZjhiOTMifQ"
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml#L1-L117",
+          "version": "repo-lines-v1:sha256:682b9eebccd61cb525f5dee581f6c84eb1ae57819fe2aeb1f394f134e0d8afcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZmQzOWE4NmRhYzRiM2MxM2I5NzFmOGFhNmQ2OTRhNDFkYzM0MWZiN2UwYzYxMzIzMGJkYzU1YTcyMzRmNjEyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwODBlZGYwMzU0NzY4ZGEzNTI3ODk5N2YzY2E1ZmY0OTRhMTkzN2E1NDA3NGZjYzhlY2E2NDU5YzE3MmUwZGI4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -157,6 +157,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-02T08:22:09.653Z"
+    "at": "2026-12-03T08:22:08.529Z"
   }
 }

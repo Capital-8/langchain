@@ -38,14 +38,16 @@ sources:
     resource: repo://libs/core/langchain_core/messages/utils.py
   - id: openwiki-source-9543ce826699c4339c2915af
     resource: repo://libs/core/langchain_core/utils/_merge.py
+  - id: openwiki-source-1af8b09e561d54d0cd819efa
+    resource: repo://libs/core/tests/unit_tests/messages/block_translators/test_registration.py
   - id: openwiki-source-6f7b6a330c61bc2d330a1457
     resource: repo://libs/core/tests/unit_tests/messages/test_notification.py
   - id: openwiki-source-5b54a79fff5b1358acd7d4f3
     resource: repo://libs/core/tests/unit_tests/test_messages.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-24T08:17:18.845Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+    at: 2026-12-03T08:22:08.529Z
 ---
 
 # Messages: Core Abstraction for LLM Conversations
@@ -677,12 +679,16 @@ Different LLM providers use different message formats and report refusals, reaso
 
 ### Block Translator Architecture
 
-**Registration and lookup**:
-- Translators are registered in `PROVIDER_TRANSLATORS` dict, mapping provider names to translator function pairs.
-- Each provider entry contains two functions:
+**Registration and dispatch**:
+- Block translators are registered in the **`PROVIDER_TRANSLATORS`** dict, mapping provider names to translator function pairs. Each provider entry contains two functions:
   - `"translate_content"`: Converts full `AIMessage` content to `list[ContentBlock]`
   - `"translate_content_chunk"`: Converts streamed `AIMessageChunk` content to `list[ContentBlock]`
-- When `.content_blocks` is accessed, if `response_metadata["model_provider"]` is set, the registered translator is invoked; otherwise, best-effort parsing applies.
+
+- **Automatic registration**: When a translator module is imported, it calls `register_translator()` to register itself in `PROVIDER_TRANSLATORS`. The central `_register_translators()` function in `block_translators/__init__.py` automatically imports all built-in translator modules on initialization, populating the registry. External providers can also call `register_translator()` from their integration package to register custom translators.
+
+- **Lazy lookup**: The `get_translator(provider)` function retrieves translators from the registry, with support for hyphenated provider names: requests for `"google-genai"` automatically resolve to the `"google_genai"` translator (hyphens are replaced with underscores), enabling cross-language compatibility with LangChain.js which uses hyphenated names.
+
+- **Property invocation**: When `.content_blocks` is accessed on an `AIMessage` or `AIMessageChunk`, if `response_metadata["model_provider"]` is set, the translator is retrieved and invoked to convert the message content. If the translator is unavailable or raises `NotImplementedError`, fallback to best-effort parsing applies.
 
 **Responsibility model**:
 - Each translator is responsible for understanding the provider's complete response format, including text, multimodal content, tool calls, reasoning, refusals, and provider-specific metadata.
@@ -728,6 +734,47 @@ Different LLM providers use different message formats and report refusals, reaso
 - **Google GenAI**: Handles Gemini's content structure and reasoning blocks.
 - **AWS Bedrock**: Supports both Bedrock and Bedrock Converse APIs with different formats.
 - **Groq**: Similar to OpenAI but with Groq-specific response fields.
+
+### Translator Registration Lifecycle
+
+Built-in translator modules follow a consistent pattern:
+
+1. **Module import**: Each translator module (e.g., `openai.py`, `anthropic.py`) exports two functions:
+   - `translate_content(message: AIMessage) -> list[ContentBlock]`
+   - `translate_content_chunk(chunk: AIMessageChunk) -> list[ContentBlock]`
+
+2. **Registration function**: Each module defines a private `_register_<provider>_translator()` function that calls `register_translator(provider_name, translate_content, translate_content_chunk)` to add the translator pair to the registry.
+
+3. **Eager execution**: The registration function is **called at module import time** (not inside a function), ensuring the translator is available as soon as the module is imported.
+
+4. **Central aggregation**: The `_register_translators()` function in `block_translators/__init__.py` imports all built-in translator modules, triggering their registration functions. This function is called at module initialization (after the function definition), populating the registry with all built-in providers.
+
+5. **Test validation**: Unit tests (in `tests/unit_tests/messages/block_translators/test_registration.py`) verify:
+   - All translator modules in `block_translators/` are registered in `PROVIDER_TRANSLATORS` (except private modules and `langchain_v0`).
+   - Hyphenated provider names (e.g., `"google-genai"`) resolve correctly to underscore equivalents (e.g., `"google_genai"`).
+
+**Example translator module structure**:
+```python
+# In langchain_core/messages/block_translators/my_provider.py
+
+def translate_content(message: AIMessage) -> list[ContentBlock]:
+    """Convert MyProvider response format to standard content blocks."""
+    # Provider-specific parsing logic
+    return blocks
+
+def translate_content_chunk(chunk: AIMessageChunk) -> list[ContentBlock]:
+    """Convert streamed MyProvider chunks to content blocks."""
+    # Similar logic for streaming
+    return blocks
+
+def _register_my_provider_translator() -> None:
+    """Register the MyProvider translator."""
+    from langchain_core.messages.block_translators import register_translator
+    register_translator("my_provider", translate_content, translate_content_chunk)
+
+# Called at import time
+_register_my_provider_translator()
+```
 
 ### Custom Provider Translator Registration
 

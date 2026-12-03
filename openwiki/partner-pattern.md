@@ -10,8 +10,8 @@ sources:
     resource: repo://libs/core/langchain_core/messages/base.py
   - id: openwiki-source-c479d4fffee5cf62576699e4
     resource: repo://libs/langchain_v1/langchain/chat_models/base.py
-  - id: openwiki-source-e0b95eafb4bbd52f491c8cee
-    resource: repo://libs/model-profiles/README.md
+  - id: openwiki-source-11f845942c19acc777b0f418
+    resource: repo://libs/model-profiles/pyproject.toml
   - id: openwiki-source-7de1ace618efbdfd8bacb5cb
     resource: repo://libs/partners/anthropic/langchain_anthropic/chat_models.py
   - id: openwiki-source-f416dbc063b474398e38ff3c
@@ -36,10 +36,10 @@ sources:
     resource: repo://libs/partners/openai/tests/unit_tests/chat_models/test_responses_standard.py
   - id: openwiki-source-025cad4ae99967890152b7e0
     resource: repo://libs/standard-tests/README.md
-generated: { by: "openwiki/0.5.0", at: "2026-11-24T08:17:18.845Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-03T08:22:08.529Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-02T08:22:09.653Z
+    at: 2026-12-03T08:22:08.529Z
 ---
 
 ## Overview
@@ -713,7 +713,7 @@ Add your provider's prefixes to the inference function to enable bare model name
 
 ### Profile Structure and Data Source
 
-Profiles are dictionaries stored in `data/_profiles.py` and generated from the open-source [models.dev](https://github.com/sst/models.dev) project via the `langchain-model-profiles` CLI tool.
+Profiles are dictionaries stored in `data/_profiles.py` and generated from the open-source [models.dev](https://github.com/sst/models.dev) project via the `langchain-model-profiles` CLI tool (from `repo://libs/model-profiles/pyproject.toml#L23-L31`).
 
 **Sample profile (from `repo://libs/partners/anthropic/langchain_anthropic/data/_profiles.py#L18-L90`):**
 
@@ -752,9 +752,9 @@ langchain-model-profiles refresh \
 
 This downloads the latest model data, merges provider-specific augmentations from `profile_augmentations.toml`, and generates `_profiles.py`.
 
-### Provider Augmentations
+### Provider Augmentations and Profile Overrides
 
-Create `data/profile_augmentations.toml` for LangChain-specific capability overrides (from `repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml`):
+Create `data/profile_augmentations.toml` for LangChain-specific capability overrides and extensions (from `repo://libs/partners/anthropic/langchain_anthropic/data/profile_augmentations.toml#L1-L117`):
 
 ```toml
 provider = "provider_name"
@@ -764,13 +764,80 @@ provider = "provider_name"
 tool_call_streaming = true
 
 [overrides."specific-model-id"]
-# Model-specific overrides
+# Model-specific capability overrides
 structured_output = true
+tool_choice = false
+
+# Reasoning parameters (for extended-thought models)
 reasoning_effort_levels = ["low", "medium", "high"]
 reasoning_effort_default = "high"
+
+# Mid-conversation features (for advanced models)
+mid_conversation_system_messages = true
+mid_conversation_tools = true
 ```
 
-## 7. Standard Tests
+**Common override fields:**
+
+- **`structured_output`**: Whether the model supports returning JSON/Pydantic-validated output
+- **`tool_choice`**: Whether the model supports forcing or disabling tool calls (optional)
+- **`reasoning_effort_levels`**: For extended-thought models, list of supported reasoning effort values (e.g., `["low", "medium", "high", "xhigh", "max"]`). These map to provider parameters like Anthropic's `thinking_budget` or OpenAI's `reasoning_effort`
+- **`reasoning_effort_default`**: The default reasoning level when enabled (e.g., `"high"`)
+- **`mid_conversation_system_messages`**: Whether the model supports inserting system messages mid-conversation (not just at the start). Currently enabled in Anthropic's newer models like claude-opus-5, claude-sonnet-5-5
+- **`mid_conversation_tools`**: Whether the model supports changing the tool set mid-conversation. Some models restrict this (e.g., claude-sonnet-5 has `mid_conversation_tools = false` while claude-sonnet-5-5 has `true`)
+- **`max_input_tokens`**, **`max_output_tokens`**: Override or extend context window sizes from models.dev
+
+## 7. Optional: Custom Middleware Patterns
+
+Some providers expose advanced features through middleware components that customize model behavior at the agent execution level. Provider-specific middleware integrates with the LangChain agent middleware framework (see [Middleware: Intercepting and Modifying Execution](/openwiki/workflows/middleware.md) for the full framework).
+
+### Anthropic Middleware Reference
+
+The Anthropic provider includes several production middleware implementations (from `repo://libs/partners/anthropic/langchain_anthropic/middleware/__init__.py#L1-L31`):
+
+**Pause-turn continuation (`AnthropicPauseTurnMiddleware`, from `repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L68-L80`):**
+- Handles Anthropic's `pause_turn` stop reason, which occurs when server tools (web search, fetch) pause a long turn mid-execution
+- Automatically continues paused turns by re-sending the turn context without adding user input
+- Configurable `max_continuations` to prevent infinite loops
+- Raises `PauseTurnLimitExceededError` if the turn is still paused after the limit
+
+```python
+from langchain_anthropic.middleware import AnthropicPauseTurnMiddleware
+
+middleware = AnthropicPauseTurnMiddleware(
+    max_continuations=5  # Allow up to 5 continuation attempts
+)
+
+# Use in agent via middleware parameter
+agent = create_react_agent(model, tools, middleware=[middleware])
+```
+
+**Prompt caching (`AnthropicPromptCachingMiddleware`, from `repo://libs/partners/anthropic/langchain_anthropic/middleware/prompt_caching.py#L47-L78`):**
+- Optimizes API usage by tagging stable conversation prefixes with Anthropic's cache_control markers
+- Tags the final content block of system messages and tool definitions for caching
+- Passes cache_control through `model_settings` to the chat model at request time
+- Configurable cache type (`ephemeral`), TTL (`5m`, `1h`), and minimum message count before caching activates
+
+```python
+from langchain_anthropic.middleware import AnthropicPromptCachingMiddleware
+
+middleware = AnthropicPromptCachingMiddleware(
+    type="ephemeral",
+    ttl="5m",
+    min_messages_to_cache=3
+)
+
+agent = create_react_agent(model, tools, middleware=[middleware])
+```
+
+When implementing similar middleware for your provider, follow the agent middleware framework:
+1. Subclass `AgentMiddleware` from `langchain.agents.middleware`
+2. Implement lifecycle hooks (`before_model`, `after_model`) or wrapper handlers (`wrap_model_call`) as needed
+3. Provide both sync and async variants for all methods
+4. Use `model_settings` or provider-specific kwargs to pass configuration to the chat model
+5. Document any configuration parameters and use cases clearly
+
+## 8. Standard Tests
 
 LangChain provides a standard test suite for chat models via the `langchain-tests` package. Providers must implement unit and integration tests by inheriting the base test classes.
 
@@ -897,7 +964,7 @@ Integration tests for advanced modes should verify:
 - Tool execution in the advanced format
 - Incomplete/truncated responses (if applicable)
 
-## 8. Advanced API Modes and Response Formats
+## 9. Advanced API Modes and Response Formats
 
 ### Responses API (Provider-Specific Advanced Feature)
 
@@ -957,7 +1024,7 @@ Provider implementations must convert Responses API output (which includes tool 
 
 **Recommendation**: Responses API support is optional and provider-specific. Implement it only if your provider's SDK supports it. For reference implementations, see OpenAI's `ChatOpenAI.use_responses_api` and corresponding test fixtures in `test_responses_standard.py`.
 
-## 9. Error Handling
+## 10. Error Handling
 
 Map provider-specific exceptions to LangChain's unified exception hierarchy (from `repo://libs/partners/openai/langchain_openai/chat_models/base.py#L54-L64`):
 
@@ -984,7 +1051,7 @@ def _generate(self, messages, **kwargs):
     # ... rest of generation logic
 ```
 
-## 10. Example: OpenAI Provider Reference
+## 11. Example: OpenAI Provider Reference
 
 The OpenAI provider (from `repo://libs/partners/openai/langchain_openai/chat_models/base.py`) is a comprehensive reference implementation demonstrating:
 
@@ -995,7 +1062,7 @@ The OpenAI provider (from `repo://libs/partners/openai/langchain_openai/chat_mod
 - **Error mapping**: Detailed provider-specific error handling
 - **Async support**: Full async/await implementation for all methods
 
-## 11. Maintenance and Updates
+## 12. Maintenance and Updates
 
 ### Dependency Updates
 
@@ -1044,8 +1111,10 @@ pytest tests/integration_tests/
 
 ## Related Documentation
 
-- [Chat Models Interface](/openwiki/chat-models.md) - Core chat model protocol
+- [Chat Models Interface](/openwiki/chat-models.md) - Core chat model protocol and lifecycle
+- [Middleware: Intercepting and Modifying Execution](/openwiki/workflows/middleware.md) - Custom agent middleware patterns for advanced provider features
 - [Message Types](/openwiki/messages.md) - Message abstraction and content blocks
 - [Integration Tests](/openwiki/integration-tests.md) - Standard test suite details
-- [OpenAI Provider](/openwiki/openai-provider.md) - Reference implementation
+- [OpenAI Provider](/openwiki/integrations/openai-provider.md) - Reference implementation
+- [MCP Integration](/openwiki/integrations/mcp-integration.md) - Model Context Protocol for tool and resource integration
 - [LangChain Integrations Documentation](https://docs.langchain.com/oss/python/integrations/providers/overview) - User-facing guide
