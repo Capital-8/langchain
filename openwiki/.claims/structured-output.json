@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a15ab627c11bb2f94c0691688f2c631e6015f7c3e7a87c304339fc2b0f8dc8e0",
+  "pageVersion": "sha256:f523ab4b3d7b764158a59230193c4ca3ab2ee4572c559f342349bdda0514eeca",
   "claims": [
     {
       "id": "claim_150a5dc8a9c14fc19c3597a746649ba0",
@@ -193,10 +193,38 @@
           "version": "repo-lines-v1:sha256:5dc5210e993db7baf4a03bcd9eba1c00e7bcba0fbac3983f27c5f7c9babe2e5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzQyYmE5NDI5N2Y0NGZkMzU3YTlkYWU2NzllZmVjY2NiNzE4NGNhOWY2ZjExMTFjMjdhMjM0OTcyYzZmZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyODE2NDcyYWRkNWM2NWU2NTg0ZTk3MmJjMThmZTBiZDc0MTVmYzMxMjBmZTFhYjY4NzY4ZTY3MzNkNWZjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZWUyODBhNWU4M2I3NDk5YTE3YmY1MjAwYjAyMTc5YWQzOTNiMWRjZDBlNTY5M2UxNjIwZGQ1OTMyNTMyYjAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_441b4a142cc64440b3036548c7680b85",
+      "statement": "BaseChatModel.with_structured_output() is a provider-agnostic API that binds a schema to any chat model; accepts Pydantic, TypedDict, JSON schema, or OpenAI tool schemas; supports include_raw parameter to return parsed output with raw message and parsing errors; uses tool calling with automatic parsing for models without native structured output.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2670-L2853",
+          "version": "repo-lines-v1:sha256:d3d259d9493ccf896a19273743db3066a296ae6238df1ff1515c2212418f02f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiOTk3OTkzN2Q3ZGUxOTkyNzZjM2I3YzVkMTJkZWM2ODJhZTBmOTVjNTliZjA2OTlhNGI2OTRhZDg1ZWQxMTVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5OTUyMjA5NzQ4ZWJiMjJhOWM3Nzc5ZWEwMTBkODNiNzUzYmVlY2Q3ZDFmY2M2ODRiYTBmNDQyZjU4MDE4YzMwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ODYzYTc3NDFkMDgxOGZiZWMxOGIzODJlN2YyNzZjZTQxNGVlOGY1NGYyYzZjNWU0OGEzYTdkNDIzNDAxNzgxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3NTBjNDUzZDgxMjdmZGVmYWVkNTg3YWQxNGJlZDM0NWJiMGYzMTg3Njk3MTIwMWQzN2FjYmVkOGQ2NzgyZTFhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9c7a43bcbe64a6d961ff03ace00e091",
+      "statement": "Structured output constraints persist across agent iterations; all schemas must be declared upfront at agent creation; middleware can narrow Union schemas via request.override(); validation failures trigger automatic retries with error messages allowing model correction; structured_response field is explicitly managed to avoid stale checkpointed values.",
+      "evidence": [
+        {
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1074-L1095",
+          "version": "repo-lines-v1:sha256:9a71fc2c6679b5acfcd91afa9c2dbf1336c4ea4b29c7e6f393783628cf449be3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZTA0NTJmNzY0NWFhYjhiN2UxZDg5NTk5MTVmOTc4NDRkODIwOWVmOTJiZDVmZjQwNDE1Y2QwNjc4ODBmNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNjM3MDgzNzA0N2VkYzNmOTZlNTY1MjI5NjZiZWFhYTExYjM5YTEyYTg0ZWZmZWZjYWNhMWFmN2ZmNWQ1ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwYTRmODM5ZmE0YTJhMWUyNTk2ZGFkMjYxZmQ5ZTBiYTNhMWM1M2U4ZjY2MTc5MDIxODFjZmFlYjFjMWU4MmUifQ"
+        },
+        {
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1341-L1358",
+          "version": "repo-lines-v1:sha256:efddcbf95e4f6ce70a8cf505c15f90b7ad95673dd3d6ec4f6083cad1406c8fd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMmE3NTE0MjYxMzE3YzRhOTI2ZDFiYWIxMGZjOTAwNWE3NDZmYmQ0ODk5MTgwNmQ4ODk4NTQ5NWQ1NzU4NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOGY3OWZlNTIwMjJhY2E3ZDgzNGM2ZTBjNmEzMjU4M2ZlMGFkZDc1OWI3ODVjZDc4NTY3NThjMGExOWEzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZWQ2MTVlZmExMWYwYTYyZTBiZmQ2MDZhZDE1NmM3NWU2NTYxNTBlMWYyZmNlODkwZjgxYjVlMjk1YWY5ODUifQ"
+        },
+        {
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1470-L1485",
+          "version": "repo-lines-v1:sha256:900ec346a9e1aea9f86d36d205175dd93c44cacff39372d12cd6457e7ba85501:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZGE3MTA0NmY4ZjBlZmExMTAyNWYwYWJiNGQyYmQ3NTJiMWJjZWNhODE0ZmEyYzc0OWU3M2Q2MjJiZGFiYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlN2ZhNjhiODJjMjNkOTNkMTZmYTljMjkxZTZjOWFjNmIzYjJkY2VjOWI3MjM3MzVkOTFlYzJjYjdkMmZiZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTU2ZGMxNjk4OGE1YjliNjRiYTdkMGU5OTFkYjMxNTMzZjBmZGRlNzU4ZDM2NTEyYTEwY2NkYzZhYzM2N2MifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-16T08:30:18.041Z"
+    "at": "2026-12-13T08:18:19.097Z"
   }
 }

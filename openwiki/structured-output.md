@@ -1,22 +1,24 @@
 ---
 type: "Reference"
 title: "Structured Output and Response Formatting"
-description: "Document the structured output system: response format specification, strategy selection (auto, provider, tool-based), parsing, validation, and middleware integration."
-tags: [structured-output, response-format, agent, schema, validation, middleware]
+description: "Mechanism to ensure language model responses conform to JSON schemas. Covers strategy selection (tool, provider, auto), schema binding, validation, error handling, and multi-turn patterns in agents."
+tags: [structured-output, response-format, agent, schema, validation, middleware, pydantic]
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-16T08:30:18.041Z
+    at: 2026-12-13T08:18:19.097Z
 sources:
+  - id: openwiki-source-c52037e7b642f7ac5a7642a8
+    resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-71e882e1ac9757ea8e959a7c
     resource: repo://libs/langchain_v1/langchain/agents/factory.py
   - id: openwiki-source-ec30ab6256dd50cc670919f6
     resource: repo://libs/langchain_v1/langchain/agents/structured_output.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-16T08:30:18.041Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-13T08:18:19.097Z" }
 ---
 
 ## Overview
 
-Structured output is the mechanism that ensures a language model returns responses matching a specific JSON schema. Rather than receiving unparsed text or tool calls, agents can enforce that model outputs conform to Pydantic models, dataclasses, TypedDicts, or raw JSON schemas. The factory configures one of three strategies—tool-based, provider-native, or automatic—each with different tradeoffs around compatibility, validation, and retry behavior.
+Structured output is the mechanism that ensures a language model returns responses matching a specific JSON schema. Rather than receiving unparsed text or tool calls, agents can enforce that model outputs conform to Pydantic models, dataclasses, TypedDicts, or raw JSON schemas. The agent factory configures one of three strategies—tool-based, provider-native, or automatic—each with different tradeoffs around compatibility, validation, and retry behavior.
 
 ### Core Concept
 
@@ -259,6 +261,50 @@ def parse(self, tool_args: dict[str, Any]) -> SchemaT | dict[str, Any]:
 
 This allows the factory to maintain a single mapping of structured output tool names to their binding metadata throughout the agent's lifetime, enabling quick lookup during response handling.
 
+## Model-Level Structured Output: with_structured_output()
+
+The `with_structured_output()` method on `BaseChatModel` provides a provider-agnostic API to bind a schema to any model:
+
+```python
+from langchain_core.language_models.chat_models import BaseChatModel
+
+class BaseChatModel:
+    def with_structured_output(
+        self,
+        schema: dict[str, Any] | type,
+        *,
+        include_raw: bool = False,
+        **kwargs: Any,
+    ) -> Runnable[LanguageModelInput, dict[str, Any] | BaseModel]:
+        """Model wrapper that returns outputs formatted to match the given schema."""
+```
+
+**Features:**
+
+- **Schema types**: Accepts Pydantic models, TypedDicts, JSON schemas, or OpenAI tool schemas
+- **include_raw parameter**: 
+  - `False` (default): Returns only the parsed output
+  - `True`: Returns `{"raw": AIMessage, "parsed": T, "parsing_error": Exception | None}`
+- **Fallback parser**: For models without native structured output, uses tool calling with automatic parsing and fallback error handling
+- **Return type**: Depends on schema type—Pydantic classes return instances, dicts return dicts
+
+**Example:**
+
+```python
+from pydantic import BaseModel
+from langchain_openai import ChatOpenAI
+
+class Answer(BaseModel):
+    answer: str
+    justification: str
+
+model = ChatOpenAI(model="gpt-4o")
+structured = model.with_structured_output(Answer)
+
+result = structured.invoke("Is the Earth round?")
+# → Answer(answer="Yes", justification="...")
+```
+
 ## Error Handling and Validation
 
 ### Error Types
@@ -357,25 +403,23 @@ elif has_structured_output:
     state["structured_response"] = None  # Explicitly clear to avoid stale values
 ```
 
-### Lifecycle Events
+### Multi-Turn Patterns
 
-```
-User input
-  ↓
-[pre-model middleware]
-  ↓
-_get_bound_model() → detect strategy, bind model with tools or provider format
-  ↓
-model.invoke() → model returns AIMessage with tool_calls (ToolStrategy)
-                 or text (ProviderStrategy)
-  ↓
-_handle_model_output() → parse response, validate against schema
-  ↓
-[structured_response set] or [error + retry message]
-  ↓
-[post-model middleware]
-  ↓
-Return to user or continue loop
+Structured output constraints persist across agent iterations:
+
+1. **Schema declaration upfront**: All schemas must be declared at agent creation; middleware cannot add new schemas
+2. **Dynamic schema narrowing**: Middleware can override `response_format` to narrow a Union to a subset via `request.override(response_format=...)`
+3. **Error recovery**: Validation failures trigger automatic retries (ToolStrategy only) with error messages in the conversation, allowing the model to correct across turns
+4. **State persistence**: The `structured_response` field is explicitly managed to avoid stale checkpointed values across persistent agent invocations
+
+**Example Multi-Turn Narrowing:**
+
+```python
+class MyMiddleware(AgentMiddleware):
+    def wrap_model_call(self, request, handler):
+        # Narrow union response format to a specific variant
+        narrow_format = ToolStrategy(schema=request.response_format.schema_specs[0])
+        return handler(request.override(response_format=narrow_format))
 ```
 
 ## Configuration and Middleware
@@ -461,4 +505,6 @@ agent = create_agent(
 
 - [Agent Factory](/openwiki/agent-factory.md): Entry point for creating agents; handles schema registration and strategy binding
 - [Agent Execution Flow](/openwiki/agent-execution.md): Runtime loop where structured output is parsed and validated
-- [LangChain Structured Output Documentation](https://python.langchain.com/docs/guides/structured_output/)
+- [Tools: Function Calling and Tool Use](/openwiki/concepts/tools.md): Underlying tool mechanism that powers ToolStrategy
+- [Structured Output Workflow](/openwiki/workflows/structured-output.md): Detailed patterns for structured output in agents and standalone models
+- [OpenAI Provider Integration](/openwiki/integrations/openai-provider.md): Provider-specific structured output implementation details

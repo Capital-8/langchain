@@ -12,10 +12,10 @@ sources:
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-77dc1fb726463969f9d53658
     resource: repo://libs/core/langchain_core/messages/ai.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-13T08:18:19.097Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-13T08:18:19.097Z
 ---
 
 ## Overview
@@ -34,7 +34,7 @@ The streaming system centers on three concerns:
 
 ### BaseChatModel.stream()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L770-L898`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L897-L1031`
 
 Synchronous streaming entry point that yields `AIMessageChunk` objects as they are produced by the model.
 
@@ -72,7 +72,7 @@ def stream(
 
 ### BaseChatModel.astream()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L901-L1033`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L1034-L1172`
 
 Asynchronous variant of `stream()`, mirroring the synchronous logic but using async/await and `AsyncCallbackManager`.
 
@@ -102,7 +102,7 @@ The async streaming protocol is identical to sync: initialize callbacks, yield c
 
 ### _should_stream()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L590-L626`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L713-L749`
 
 Determines whether a given model call should use streaming. Returns `True` if:
 
@@ -133,7 +133,7 @@ def _should_stream(
 
 ### _streaming_disabled()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L566-L588`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L689-L711`
 
 Returns `True` if streaming is hard-disabled for a call, regardless of implementation availability or handler attachment. Respected by both `_should_stream()` and `_should_use_protocol_streaming()`.
 
@@ -143,6 +143,29 @@ Checks:
 - `self.disable_streaming == "tool_calling"` with `tools` passed
 - `stream=<falsy>` in call kwargs
 - `self.streaming is False` on the instance
+
+---
+
+## Protocol Streaming Bridge
+
+### _should_use_protocol_streaming()
+
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L751-L807`
+
+Determines whether to route a call through the v3 event protocol path. Used in parallel to `_should_stream()` and wins when a `_V2StreamingCallbackHandler` is attached. Routes to native `_stream_chat_model_events()` / `_astream_chat_model_events()` if available, else bridges `_stream()` / `_astream()` via `chunks_to_events()` / `achunks_to_events()`.
+
+**Returns `True` if**:
+- A `_V2StreamingCallbackHandler` is attached to the run manager
+- A source of v2 events is available (native hook or `_stream()` / `_astream()` override)
+- Streaming is not explicitly disabled
+
+---
+
+### Event Bridge: _iter_v2_events() and _aiter_v2_events()
+
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L809-L894`
+
+Internal methods that drive the v2 event generator and dispatch events to the stream and run manager. Used by both `stream_events(version="v3")` and invoke-time v2 routing. Picks native `_stream_chat_model_events()` hooks when available, else bridges `_stream()` chunks via `chunks_to_events()`.
 
 ---
 
@@ -437,7 +460,7 @@ String-specialized async projection. Enforces string-only deltas; `__await__` re
 
 ### _stream()
 
-**Base Location**: `repo://libs/core/langchain_core/language_models/chat_models.py`
+**Base Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2540-L2558`
 
 Subclasses override `_stream()` to produce `ChatGenerationChunk` objects. Base class provides a fallback that raises `NotImplementedError`.
 
@@ -466,7 +489,7 @@ Each chunk must contain a `ChatGenerationChunk.message` (an `AIMessageChunk`). C
 
 ### _astream()
 
-**Base Location**: `repo://libs/core/langchain_core/language_models/chat_models.py`
+**Base Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2560-L2596`
 
 Asynchronous variant of `_stream()`. Subclasses override to produce `ChatGenerationChunk` objects asynchronously.
 
@@ -486,9 +509,9 @@ If only `_stream()` is implemented, async calls can fall back to running sync in
 
 ---
 
-### _stream_chat_model_events()
+### _stream_chat_model_events() and _astream_chat_model_events()
 
-**Optional Hook**: Implement for native protocol event generation (v3 streaming).
+**Optional Subclass Hooks**: Implement for native protocol event generation (v3 streaming).
 
 **Signature**:
 
@@ -501,15 +524,20 @@ def _stream_chat_model_events(
     run_manager: CallbackManagerForLLMRun | None = None,
     **kwargs: Any,
 ) -> Iterator[MessagesData]:
+
+async def _astream_chat_model_events(
+    self,
+    messages: list[BaseMessage],
+    *,
+    stop: list[str] | None = None,
+    run_manager: AsyncCallbackManagerForLLMRun | None = None,
+    **kwargs: Any,
+) -> AsyncIterator[MessagesData]:
 ```
 
-When implemented, the stream driver calls this instead of bridging `_stream()` via `chunks_to_events()`. Enables providers to emit protocol events natively without intermediate chunk conversion.
+When implemented by a subclass, the stream driver calls these instead of bridging `_stream()` / `_astream()` via `chunks_to_events()` / `achunks_to_events()`. Enables providers to emit protocol events natively without intermediate chunk conversion, reducing overhead when native event generation is available.
 
----
-
-### _astream_chat_model_events()
-
-**Optional Hook**: Async variant of `_stream_chat_model_events()`.
+**Checked by**: `_should_use_protocol_streaming()` and `_iter_v2_events()` / `_aiter_v2_events()` to decide whether to call native hook or fall back to the bridge.
 
 ---
 

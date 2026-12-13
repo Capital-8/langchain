@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:53ec2c1eb7a50f8dd96c3c7f325a544a5e39437413e5126808a87beff87056fa",
+  "pageVersion": "sha256:0db24db9e3ce2ce8dacde202ec44d63d80526ad692c52629f24693aabb925718",
   "claims": [
     {
       "id": "claim_66e7360938c14fb8a42c8e282f9fcdcf",
@@ -47,8 +47,8 @@
       "statement": "When a model calls multiple tools, the graph returns a list of Send commands to the tools node, each with a single tool call, enabling parallel execution where all tools run concurrently and results are added to state.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2020-L2042",
-          "version": "repo-lines-v1:sha256:e20ba463ae13fc709d6937741d919beb3e059d944e1e7b4207abe39269dbad2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGIxYjRhOGUzZDA5NTFjMjljOGQ5ZWIxMDA1YmI4ZjJlNTRlMWQyMmJmNWJjNzkzYzdiNWVkODk0NzJkZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2MxMzU1YjYwNDYwOWQ1MGY2ZDYyMTVjYzI2ZTZhYjE0MmFmMDVkNGM3ZjExOWZhZTMwNzJjOTE2ODU5ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YzliZTg2ODgxZmU3ODAyNTYwNGNjZDUxZjUzMTk5OTIwYTc1ODFkZjE4ZDBiMTJkM2JhZTFkYmJlM2ZmMzMifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2091-L2123",
+          "version": "repo-lines-v1:sha256:31e7317ec1299da7f3d8ad6fc70b70f4aa10b0d88ae5054d4e38769fa6a80cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNTY1MGMwYTdkMGE1MDJjZGQyNjZhNmE0NWEwN2U0MzdlOTI0ZDM2NDU5ZTA4YWY2OWQ4MzIyMWQ0YmU3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2FhN2I3NjczYjkzMmU5YTQ1M2U2ZGJlNWFiN2E2NTQ4ZTkwYzFkMjdiZWQ0NWI2ZDU2NTUwODNmZTg1NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YTNhMzhlYTk4NzI1NmEzMGU0NWQ2M2MxMjNmNDc2OThhNzY1MzE3N2RjMWMyYWUyN2M5Zjg0OWUyMTdhNTEifQ"
         }
       ]
     },
@@ -145,6 +145,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-16T08:30:18.041Z"
+    "at": "2026-12-13T08:18:19.097Z"
   }
 }

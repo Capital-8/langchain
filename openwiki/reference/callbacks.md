@@ -5,13 +5,13 @@ description: Complete API reference for callback handlers, managers, and run man
 tags: [callbacks, API, reference, handlers, managers]
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-13T08:16:35.902Z
+    at: 2026-12-13T08:18:19.097Z
 sources:
   - id: openwiki-source-c9313cf42f0120d86b20245f
     resource: repo://libs/core/langchain_core/callbacks/base.py
   - id: openwiki-source-1c233fccf5a66b84d0045366
     resource: repo://libs/core/langchain_core/callbacks/manager.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-13T08:18:19.097Z" }
 ---
 
 ## Handler Interfaces
@@ -20,7 +20,7 @@ generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
 
 The `BaseCallbackHandler` class is the root interface for all callback implementations. It inherits from multiple mixins that define event methods for different component types.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L496-L546`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L501-L551`
 
 **Core attributes**:
 - `raise_error: bool = False` — Whether to raise exceptions from callback methods
@@ -40,22 +40,9 @@ The `BaseCallbackHandler` class is the root interface for all callback implement
 
 Methods for LLM event handling.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L62-L167`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L62-L171`
 
 ```python
-def on_llm_start(
-    self,
-    serialized: dict[str, Any],
-    prompts: list[str],
-    *,
-    run_id: UUID,
-    parent_run_id: UUID | None = None,
-    tags: list[str] | None = None,
-    metadata: dict[str, Any] | None = None,
-    **kwargs: Any,
-) -> Any:
-    """Called when an LLM starts executing."""
-
 def on_llm_new_token(
     self,
     token: str | list[str | dict[str, Any]],
@@ -106,7 +93,7 @@ def on_stream_event(
 
 Methods for chain and agent event handling.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L169-L239`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L174-L243`
 
 ```python
 def on_chain_start(
@@ -167,7 +154,7 @@ def on_agent_finish(
 
 Methods for tool execution tracking.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L241-L277`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L246-L282`
 
 ```python
 def on_tool_start(
@@ -250,7 +237,7 @@ def on_retriever_error(
 
 Methods for arbitrary text, retry, and custom event handling.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L435-L494`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L440-L499`
 
 ```python
 def on_text(
@@ -290,7 +277,7 @@ def on_custom_event(
 
 Methods for component start events.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L279-L433`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L284-L437`
 
 ```python
 def on_llm_start(
@@ -364,7 +351,7 @@ def on_retriever_start(
 
 Async variant of `BaseCallbackHandler` with async method signatures.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L548-L1002`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L553-L1012`
 
 All methods are `async def` with identical signatures to the sync versions. Key async methods:
 
@@ -397,7 +384,7 @@ async def on_custom_event(...) -> None: ...
 
 Base class managing handler lifecycle and context propagation.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L1004-L1227`
+**Location**: `repo://libs/core/langchain_core/callbacks/base.py#L1014-L1227`
 
 **Constructor**:
 ```python
@@ -608,7 +595,7 @@ def get_child(self, tag: str | None = None) -> CallbackManager:
 
 Run manager for LLM operations.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/manager.py#L632-L810`
+**Location**: `repo://libs/core/langchain_core/callbacks/manager.py#L692-L796`
 
 ```python
 def on_llm_new_token(
@@ -638,7 +625,7 @@ def on_stream_event(self, event: MessagesData, **kwargs: Any) -> None:
 
 Run manager for chain operations.
 
-**Location**: `repo://libs/core/langchain_core/callbacks/manager.py#L915-L1048`
+**Location**: `repo://libs/core/langchain_core/callbacks/manager.py#L925-L1013`
 
 ```python
 def on_chain_end(self, outputs: dict[str, Any] | Any, **kwargs: Any) -> None:

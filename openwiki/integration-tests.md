@@ -38,10 +38,10 @@ sources:
     resource: repo://libs/standard-tests/langchain_tests/integration_tests/chat_models.py
   - id: openwiki-source-3eb9100e02f9d70098d1b30d
     resource: repo://libs/standard-tests/langchain_tests/unit_tests/chat_models.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-13T08:18:19.097Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-16T08:30:18.041Z
+    at: 2026-12-13T08:18:19.097Z
 ---
 
 ## Overview
@@ -584,7 +584,7 @@ class TestOpenAIStandard(ChatModelIntegrationTests):
         return True
 ```
 
-The base class (`ChatModelIntegrationTests`) implements dozens of test methods that exercise standard chat model capabilities: `invoke`, `ainvoke`, `stream`, `astream`, tool calling, structured output, image inputs, and more. Each test method is automatically marked with `@pytest.mark.vcr` so cassettes are recorded and replayed.
+The base class (`ChatModelIntegrationTests`) implements dozens of test methods that exercise standard chat model capabilities: `invoke`, `ainvoke`, `stream`, `astream`, tool calling, structured output, image inputs, and more. Standard tests work with VCR cassettes automatically via fixture configuration in `conftest.py`; most tests are not explicitly marked with `@pytest.mark.vcr`, but VCR intercepts HTTP calls and records/replays cassettes for all tests that make API requests.
 
 ### Required Properties
 
@@ -622,12 +622,13 @@ class TestOpenAIStandard(ChatModelIntegrationTests):
 
 ### VCR Integration with Standard Tests
 
-Standard test methods inherit VCR integration automatically:
+Standard test methods integrate with VCR automatically via conftest fixture configuration:
 
-1. Each test method is pre-marked with `@pytest.mark.vcr`
+1. Tests that make API calls automatically record/replay cassettes based on the VCR fixture configuration
 2. Cassettes are generated automatically with names like `TestOpenAIStandard.test_invoke.yaml.gz`, `TestOpenAIStandard.test_invoke[model0].yaml.gz` (for parameterized variants)
-3. Tests run in CI via `make test_vcr --record-mode=none` to validate cassettes are up-to-date
-4. When a partner updates a test (e.g., adds a new model to test), new cassettes are recorded with `--record-mode=new_episodes`
+3. Only specific VCR-intensive tests (e.g., `test_stream_time` for benchmarking) are explicitly marked with `@pytest.mark.vcr`
+4. Tests run in CI via `make test_vcr --record-mode=none` to validate cassettes are up-to-date
+5. When a partner updates a test (e.g., adds a new model to test), new cassettes are recorded with `--record-mode=new_episodes`
 
 This approach ensures that all LangChain partners maintain consistent test coverage and that changes to the standard test suite (new test methods, new capabilities) are automatically picked up by all partners.
 

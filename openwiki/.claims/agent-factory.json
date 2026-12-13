@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1bf7e8385fd26f89b1aec9be72b1b7a7b81c7907382924dbdc2aa224a9c8268d",
+  "pageVersion": "sha256:7f799a78b4390beb43baae0e81909ddf68d50a5069f08fb6cee501a18c3f1703",
   "claims": [
     {
       "id": "claim_0d3a898647bd4d1d9c08eb386919394b",
       "statement": "The create_agent function is the primary factory entry point for building agents. It accepts a model (string or BaseChatModel instance), optional tools (BaseTool, callable, or dict), system prompt, middleware, response format (Pydantic model, ResponseFormat, or dict), state schema, and optional checkpointer, store, interrupts, debug, name, cache, and transformers parameters. It returns a compiled CompiledStateGraph that implements a model-tool loop with middleware composition.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L895-L1048",
-          "version": "repo-lines-v1:sha256:766e0b3787f7acfa1b4ba67c9e8553bb35e1fd2fd9462420de2c4768948c554f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjg5OTkzM2ZhODgwYTBlZjI2YzJhOGI0OTAwZTM3MTc0Nzg4YWRiNWFlYjA3YmVkNTczMjY0MmIwNDU1ZTBlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNmE3MTUyNTcyZWU4NGYxMDkwNmM3NGI5ZjJhOTI0MzRkZGFiMGUzYzQyODEzYjA0ZTU5N2VmY2VjOTUxYjI2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjBmZTg2NTMxMGRlMzMwZjE2YzQyZTY4ZjMwMWMzODNhZjg3MDk2NzVhYjYyN2E0OTcxNmY0YzQ2OWFiOGU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0ZjE2MTA3ZTE5NjcwOTVkMDA0NTZmNTFkMzc1ZjYxYTQ1ZjkyN2U4YjAyOGRlMGZlNDUyMGIzNzM4OWMyMTU0In0"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L897-L1944",
+          "version": "repo-lines-v1:sha256:2b19c1fcfca769187d2a798433178feba9794fd6f3392f7439bf4450c933ac08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY4OTk5MzNmYTg4MGEwZWYyNmMyYThiNDkwMGUzNzE3NDc4OGFkYjVhZWIwN2JlZDU3MzI2NDJiMDQ1NWUwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc4N2Y5ZjQzYWQzYmVkYmFlYjI3ZWFiOWM5MDA3ODYyYWU5M2M1MTBkYzVlODZhNmRkMzMxZjgwM2IzMDBjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYwZmU4NjUzMTBkZTMzMGYxNmM0MmU2OGYzMDFjMzgzYWY4NzA5Njc1YWI2MjdhNDk3MTZmNGM0NjlhYjhlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNkYTM3MDI1ODgyYzgxNDY0MDg1ZDg5MzU2ZmU0ODBlNWQ2NDUwNDRkOGMzN2U5OTQxN2U0ODE3ZThjZTNhNiJ9"
         }
       ]
     },
@@ -17,12 +17,16 @@
       "statement": "The agent factory constructs a state machine with nodes: START → entry_node (before_agent or before_model or model) → loop_entry_node (before_model or model) → model → loop_exit_node (after_model or model) → [tools → loop_entry_node loop | exit_node] → END. The model is called, and if it returns tool calls, the tools node executes them and loops back to loop_entry_node unless a tool has return_direct=True, a structured output was produced, or no pending tool calls remain.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1715-L1741",
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1727-L1753",
           "version": "repo-lines-v1:sha256:6a9301dce7f8e1d582e51352100d6bc83b057a39077b3c190d491f91a2704806:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYjM1ZjA3NzlhODIwMDkzMTkzZDkzOGEzYWE0OTA1NmVjMjk2ODc2YjViM2E1YWQyZmU1MTA3MDMyMDEzZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlOTVhNWNlYjRhMjM0N2FjZTFhNGIzZDcxM2IzNGUyZWNkNTBjMjQ1NWI2MTI3ODQyZGU0ZTYyNmYyZjc5OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOWY2YTA3YmVkNjMwN2Q0MjRjNjAxMzRjMzg3ZThiZjc1NDAxNGEzZjY0ZDk0NzQ3ZWFhZWRkZWViZTMxZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTRiOTcwOGEyNTA0OTI5MTNhYjEzODBjZWVkNTQ4NGQ5NzQ0ZTljNjFmMDVmN2RkYzYxNGU5NzEwMzEzZGIifQ"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1991-L2042",
-          "version": "repo-lines-v1:sha256:90f3484e1db603ca91961271ffe2716ec68518de6b784495775f9e91208d9a21:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MTk5NmZkM2IyMzMzY2I4NjM2ZDA0ODRiZjE5M2FiMTBkM2EzMDIyYTEzNjVjYjUyMWM1OGViZjBlZDU5NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGIxYjRhOGUzZDA5NTFjMjljOGQ5ZWIxMDA1YmI4ZjJlNTRlMWQyMmJmNWJjNzkzYzdiNWVkODk0NzJkZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2FhN2I3NjczYjkzMmU5YTQ1M2U2ZGJlNWFiN2E2NTQ4ZTkwYzFkMjdiZWQ0NWI2ZDU2NTUwODNmZTg1NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YzliZTg2ODgxZmU3ODAyNTYwNGNjZDUxZjUzMTk5OTIwYTc1ODFkZjE4ZDBiMTJkM2JhZTFkYmJlM2ZmMzMifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2131-L2171",
+          "version": "repo-lines-v1:sha256:089abe50a22e4e3f87891bfe318e4ce5a63091ca66ac17227d180c9fcec7e198:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWI3YWExMjE1Y2RjNjQ2NWMzMWYxNTk2MDIyOWM2YzA4MGI1MzdmYWUxNjcwYzZkNDk0ZTBjYjUyNjEyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZTkwNWQwYjFlMGE0NjgzOTUwMDZhZGYyNGJkY2M2MWU5NDVmZTg5NTBlNmI0ZDg4MWE2YWIxODdlYzVhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTE1ZDU0Njc5ZThkMmFkNzA0YWQ5MzZjMWQwZmRmZGRjMzBjMzNkNDE4NjljMWYzNDE1NzM3YjE5MGIzZDIifQ"
+        },
+        {
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2214-L2245",
+          "version": "repo-lines-v1:sha256:408928f154107ec95c6ee3583aab87933a305ed4fe9be8f51c7e6e05db3be0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YzMzYWY2YmIwNWFmZTRhMDRjM2EwNDgwMmJjOWFhYjI2ZmJmMzY2NjMyMzIxYTc3ODQ2NzMzM2NjMjE3NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMWJlZDA3OWRkZTIwOWE5MTFiMmI4MjZhMTUyYjdhZGJkYzE3MTljYTJhYmI5ZGJiN2E2NmQ5OTRjOWUzNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZWQxZWIxMTljNTI5ODU5YTdiZWJkMmUyZThmNzI0MTlmMDAzZTI2NzRiN2I3NjIxOGViZTJiMzYxYTAzNjEifQ"
         }
       ]
     },
@@ -74,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/middleware/types.py#L385-L650",
-          "version": "repo-lines-v1:sha256:6a17f1a47e3d2e7b75302dc1b1f20a9329f7ff647b776f89819b6da5a4423ccf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYTZiYjZmZDM3N2VmMGEwZDlmMDZkZmYyNGNjYjNhMmI1NzY1ZTA5MDY5NTExNmU4MzBjOTAzYTdjMmQ3MmMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiZWRhNDEzZTc5NTEwYTU5ZTM1ZWJiMTcyYjZiMWM0OWVkZWI5OGNlZDA5YTYzODZlNzg1YTNiOWZkMzJhMWUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2NmJhYThhZGNkYmI0M2JiMTdiNzU1ZTE4MDgxNGY5MzM2NjEyYThkMTEwMTdmMmY1MTZlMWUyYzIzNTExYzQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNGRmZDBjMGIwMTczYWQxNWEzMmNhY2YwNmY0ZjdjNGI0NDM0OWNlNmMyZjFmYzYwNDA3YjgxNDQ4MWMxNTcyIn0"
+          "version": "repo-lines-v1:sha256:99f3302fc8345088e3efcf35571f16a810a0a391f56d39947005424383521bc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYTZiYjZmZDM3N2VmMGEwZDlmMDZkZmYyNGNjYjNhMmI1NzY1ZTA5MDY5NTExNmU4MzBjOTAzYTdjMmQ3MmMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiZWRhNDEzZTc5NTEwYTU5ZTM1ZWJiMTcyYjZiMWM0OWVkZWI5OGNlZDA5YTYzODZlNzg1YTNiOWZkMzJhMWUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2NmJhYThhZGNkYmI0M2JiMTdiNzU1ZTE4MDgxNGY5MzM2NjEyYThkMTEwMTdmMmY1MTZlMWUyYzIzNTExYzQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNGRmZDBjMGIwMTczYWQxNWEzMmNhY2YwNmY0ZjdjNGI0NDM0OWNlNmMyZjFmYzYwNDA3YjgxNDQ4MWMxNTcyIn0"
         }
       ]
     },
@@ -130,7 +134,7 @@
       "evidence": [
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2040-L2086",
-          "version": "repo-lines-v1:sha256:d538d7c87169bc985bc0143aaee3b21bad50e03c28601e67bdcdba25f3a159ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNGQ2ODg5YzM4MzdjMDYyYjk3MjNlNTBiMWViYThhMzU5OWY1MjY0ZjUzMTc0MTZlMjU2Njg5Yzg1MTU1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ZWQxZWIxMTljNTI5ODU5YTdiZWJkMmUyZThmNzI0MTlmMDAzZTI2NzRiN2I3NjIxOGViZTJiMzYxYTAzNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNDk4MTU2YTQ1ZjQ2NmNhODQ2NTMwMDVjMjMxZDFhODAzOTE2MTMxMTUyZDQ1NTBiZWQyOGIwYjRlYTQ0Y2UifQ"
+          "version": "repo-lines-v1:sha256:3db4ef7135c2d40aea67d28ddf1334e143a3afb529ad7e393b9dd32f9cb6be89:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNGQ2ODg5YzM4MzdjMDYyYjk3MjNlNTBiMWViYThhMzU5OWY1MjY0ZjUzMTc0MTZlMjU2Njg5Yzg1MTU1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ZWQxZWIxMTljNTI5ODU5YTdiZWJkMmUyZThmNzI0MTlmMDAzZTI2NzRiN2I3NjIxOGViZTJiMzYxYTAzNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNDk4MTU2YTQ1ZjQ2NmNhODQ2NTMwMDVjMjMxZDFhODAzOTE2MTMxMTUyZDQ1NTBiZWQyOGIwYjRlYTQ0Y2UifQ"
         },
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/middleware/types.py#L431-L540",
@@ -162,7 +166,7 @@
       "evidence": [
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/middleware/__init__.py#L5-L33",
-          "version": "repo-lines-v1:sha256:26bda65dc6d95035bb290d4d40c8499c9b2e07464fb583efdf1d89270b361680:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzM4NzFlYjlmMGVlYmUxODIyMTE3MmM5ODNiNDEwZDI4NDU2MzM4NDRmZGI3Y2RkNDBmOTQ0ZGY0MWYwMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMGYxYzljYjUyOGVkMjQ1OWJjNTliYjM4ZDQwYjdkMzExNjRmZDJkMGRmOTcyMjVmYmUwYjE4MmQxMzZiMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZTdjMDdlMTM0MmE5YzI3MGJlMGVmZDY0ZmMxNzVjZWM4ZTI0NGJlNzMwYjEzMTZhZTIwNDdkNDRlMGIyMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOWY2YjcwNmJmYjg0NTU5ODlmNTkwMjkyYmU4ODUzMDdmMjNlZDBiMmQ3ZGM1M2UyMDY2YzQ2NWVhNWFjYzAifQ"
+          "version": "repo-lines-v1:sha256:0b44739377a9bb6669f4d4b049dad634e71cce65ebbc0c4b2c8e4cac5b056a50:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzM4NzFlYjlmMGVlYmUxODIyMTE3MmM5ODNiNDEwZDI4NDU2MzM4NDRmZGI3Y2RkNDBmOTQ0ZGY0MWYwMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMGYxYzljYjUyOGVkMjQ1OWJjNTliYjM4ZDQwYjdkMzExNjRmZDJkMGRmOTcyMjVmYmUwYjE4MmQxMzZiMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZTdjMDdlMTM0MmE5YzI3MGJlMGVmZDY0ZmMxNzVjZWM4ZTI0NGJlNzMwYjEzMTZhZTIwNDdkNDRlMGIyMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOWY2YjcwNmJmYjg0NTU5ODlmNTkwMjkyYmU4ODUzMDdmMjNlZDBiMmQ3ZGM1M2UyMDY2YzQ2NWVhNWFjYzAifQ"
         }
       ]
     },
@@ -199,20 +203,20 @@
       "statement": "The factory constructs a StateGraph with resolved state/input/output schemas, adds nodes for model, tools (optional), and middleware hooks, defines conditional edges based on model output and tool results, then compiles with checkpointer, store, interrupts, and transformers. It returns CompiledStateGraph ready for streaming/invoking.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1226-L1244",
-          "version": "repo-lines-v1:sha256:9366fe41a85754900ca9a03c09530895b29649e7a1240fb1e67e10c778e08d55:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZGYxOThjYmM3MDgyMzVjMDExMzM3Y2Y2NDM2ZTYxNzE3OTAwMzg4ODIwODc2NjU2NmZhZDBlNTBmNTNhYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYTdkN2U0OWExOWUzODY4ZTgxNjlmNGQ5NzgwOTc5ZDI2MGUwMTg5MWI5ODEyYzg4YmIxMzc1NWZjMGUxMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MWU2NWRjYjk2NTAwNmFiNWY5YmQ5OTJmOTZmNTM3OTM1MjgzZDlhM2UwZjg5MjIyM2U2Y2Q1YWRkYTRhYzYifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1248-L1256",
+          "version": "repo-lines-v1:sha256:e1e5b640f933c9eed12b1dc48675089e352d8c003b5d2e7d70c0863dc5941b70:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhkYTFjYzZhMjhlM2U1YjY3NTFhMWIzODNhY2ZiNTRjZjk5OGNmMDU0YmRiNWNhYWZiZmM0MWU4ZWU5ZTBiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y2ODMzMzdiNGMzZjU0ZWJkYWJlM2IyNjYyZTk1YzU5NDQ2YmFmODg2NjZiMjc5OTk2ODUyYzFjYTc1YTVhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjcxZTY1ZGNiOTY1MDA2YWI1ZjliZDk5MmY5NmY1Mzc5MzUyODNkOWEzZTBmODkyMjIzZTZjZDVhZGRhNGFjNiJ9"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1611-L1715",
-          "version": "repo-lines-v1:sha256:25bde5f48d9c2a38b2ec8a50aa87b6e39c5ee0003483280f032f1f5764f5eb86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3MDcxOTNiYTU5NTMwN2Y0ZmM5NmE2OWU2ZWNjMjA3OWZlMDJjODk3ZTRlYzhlNzUyNGJkM2MxNzZlNDJhYWI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiMmIzNWYwNzc5YTgyMDA5MzE5M2Q5MzhhM2FhNDkwNTZlYzI5Njg3NmI1YjNhNWFkMmZlNTEwNzAzMjAxM2RkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZjQ2ZDg1N2I0ZDRjNTRiN2UyNzlkMWFiMmUwMGU3NmQ1Y2VmN2Y1ZTZkZjU0NWM2ZTU4Njc3ZGE1YzE2Yjc4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNGRhOWNhMWIwNjIxMTM0MjcyZTBjZWQ1N2MyZTQ1YTY3YjExOGE3YWIyNTI2ZGI0ZGQ5NzI0MWZlMjk2MzZhIn0"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1623-L1627",
+          "version": "repo-lines-v1:sha256:de0150570bc119f78ca2459c54ec0264287afe64844425b4f8fcd5233563d960:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA3MTkzYmE1OTUzMDdmNGZjOTZhNjllNmVjYzIwNzlmZTAyYzg5N2U0ZWM4ZTc1MjRiZDNjMTc2ZTQyYWFiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUwODYwOTVmMjgzZWM5NDVkNzhjNDQxM2Y1NjYzOTIxNzUxMTAzOTQwNDAxNTYxN2U5YjBiMWNhOTZjMmVhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY0NmQ4NTdiNGQ0YzU0YjdlMjc5ZDFhYjJlMDBlNzZkNWNlZjdmNWU2ZGY1NDVjNmU1ODY3N2RhNWMxNmI3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThkNTZiYThjMjI1MWYyNzcyNmZjMzY2Y2Q3YzNiMzYyMDIyYmMwMjNjNTM4NWZkOGJmZjYzNGYxOWI4NGJhYSJ9"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1743-L1811",
-          "version": "repo-lines-v1:sha256:c2cce51192a0295f157a702a058956aae56f4eb5bbd1b0042e1e334e09c35e44:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YTMwOWY2YzAyM2EwMzYxOTY1YWU4YzFiZTZmMGZhYjIyZWM4N2NjY2YwODM5MGFkNzFjODQ1YzNmZDFhN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNjZkNmRiOGI1OTk4MmQ4YTE1NDUyYTQ3Yzc2ZGNiM2U4NTMwNDZhOTg1YmViYjRlZjc3MmZiNjZmZDkxMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxN2UwYTFmMTc1YWZhZGQ2MGViYzMwOGQzMGU4ZDQ3NGExZDVmZGIyMDFlZWZjZWM5NTk0NDRlM2RkZTQ1MDgifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1755-L1823",
+          "version": "repo-lines-v1:sha256:f3093c93c87fd156513d7bd0197cd69dcf1d46cf88dcf1100a0e04397132ffcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YTMwOWY2YzAyM2EwMzYxOTY1YWU4YzFiZTZmMGZhYjIyZWM4N2NjY2YwODM5MGFkNzFjODQ1YzNmZDFhN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZjQ0MjE5YjRlOGNiYzIxMTg3OWMwMDQ0YTc3MTAwZjgyZmJkZTk1M2I5NWM1ZmFmYmQxODdmN2I5MzQyMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNjZkNmRiOGI1OTk4MmQ4YTE1NDUyYTQ3Yzc2ZGNiM2U4NTMwNDZhOTg1YmViYjRlZjc3MmZiNjZmZDkxMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZWI5NjgwZmM0Yzg5MmYwZDViYWFjNzU4YTRkZTFiYzkzZWEyMDYzMWQ0MjU3YzdhYTUyNTdhZmZmODQzODAifQ"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1906-L1922",
-          "version": "repo-lines-v1:sha256:2c016bc18341021900d265969249afc0a0b398d1a9979f911f039a224309512c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4NjgwOGU1NTIzYTJjZTMwNTYxNGZmNDMyNmQ5Nzk0ODc0YjI4NjliZDFkM2M5NTJjZmI2OTUxYTg0YWEzYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODdmOWY0M2FkM2JlZGJhZWIyN2VhYjljOTAwNzg2MmFlOTNjNTEwZGM1ZTg2YTZkZDMzMWY4MDNiMzAwYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YWU5NjVmMDNlYTQzNDM5OGU4NmMzZDhjNzE4OGZmOWRkNWJmNWQ0NzExNmFiY2JjNjdkMzE2NDJiZTliYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZjIxZWZmMTg3ZDdlZTVjODVmN2JmODJiOGViY2E1MGM5MjEzNWI1ODA3YWI1ZWNhMjljNTM4ZDliNmFiMjIifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1928-L1944",
+          "version": "repo-lines-v1:sha256:2c016bc18341021900d265969249afc0a0b398d1a9979f911f039a224309512c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4NjgwOGU1NTIzYTJjZTMwNTYxNGZmNDMyNmQ5Nzk0ODc0YjI4NjliZDFkM2M5NTJjZmI2OTUxYTg0YWEzYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODdmOWY0M2FkM2JlZGJhZWIyN2VhYjljOTAwNzg2MmFlOTNjNTEwZGM1ZTg2YTZkZDMzMWY4MDNiMzAwYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YzBhZDgxMmE5YzFmMWQ0MmNmMTgwMGZjNGRmZjQwNjk2ZDdlMzA1MDI3Nzk1Njg5ZmUyNjg1ZDcwYmNkN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZGEzNzAyNTg4MmM4MTQ2NDA4NWQ4OTM1NmZlNDgwZTVkNjQ1MDQ0ZDhjMzdlOTk0MTdlNDgxN2U4Y2UzYTYifQ"
         }
       ]
     },
@@ -245,12 +249,12 @@
       "statement": "Stream transformer factories registered via the transformers parameter and middleware.transformers are merged in order: ToolCallTransformer, middleware transformers (in registration order), user-supplied transformers (in parameter order). Duplicates by identity are de-duplicated preserving final order.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1907-L1925",
-          "version": "repo-lines-v1:sha256:a9183e2efe2c8465734f8e0e397bef5a7aa11f716436daa604687d189d027102:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZGZjOWMwZjQyMTk3YzU4NzA0Y2NmNDU2MTQxYzkzYjc3MTQwNTAxYTE0NGU5OTBjZGYzMmM1NmI5N2ZiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODdmOWY0M2FkM2JlZGJhZWIyN2VhYjljOTAwNzg2MmFlOTNjNTEwZGM1ZTg2YTZkZDMzMWY4MDNiMzAwYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxM2I0YTk0YTlhOWZjZjkyMzQ4MGY5ZjE4MzJkNTMyYzJjYmJlMDk5NzY1MWMxMWVhMzFkZTFkNzM2ODQ1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZjIxZWZmMTg3ZDdlZTVjODVmN2JmODJiOGViY2E1MGM5MjEzNWI1ODA3YWI1ZWNhMjljNTM4ZDliNmFiMjIifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1925-L1943",
+          "version": "repo-lines-v1:sha256:d27d7e0534c60915241895c1f0ddd6e3d7ba8818fd2795d2fb471b96b3bbc949:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZGZjOWMwZjQyMTk3YzU4NzA0Y2NmNDU2MTQxYzkzYjc3MTQwNTAxYTE0NGU5OTBjZGYzMmM1NmI5N2ZiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxM2I0YTk0YTlhOWZjZjkyMzQ4MGY5ZjE4MzJkNTMyYzJjYmJlMDk5NzY1MWMxMWVhMzFkZTFkNzM2ODQ1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OGVhYWE3MzFjN2FjYjFiNjNiZWRjNzIxN2YwOTRlMzljMTU3YWU5ZWRmZjJiZDI1Y2E4NDk3NzFjZTIzZTAifQ"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1928-L1952",
-          "version": "repo-lines-v1:sha256:4c2381e274aea76a51201a4c609a7caa7d4b9513fd3a506241369fa45c8bdc35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNGJiZjFjNWZmZDk0MjJkOWQ0MWJhNTI5MTAzMGFlYmNiMmJhMTQzNjZiMjM5ZjVlMDNmOWYyMjk1YWI4NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZWM3MDk2MTc1ODg5YzYxNGYxOTllNDE4ZjMyZjMzYjAwYzJmNDE3YTFkYzcwOThmOWFjZDE3NDBmZGNiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGVhYWE3MzFjN2FjYjFiNjNiZWRjNzIxN2YwOTRlMzljMTU3YWU5ZWRmZjJiZDI1Y2E4NDk3NzFjZTIzZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNmZkNTM3MjY0YzY3ZDlmZTMyMjFjNzVkM2Q4Y2FmNWI5ZmUyOGM5Njc1MTc1YzA5MDNlZDVkMTQ2YWNlNDMifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2000-L2024",
+          "version": "repo-lines-v1:sha256:4c2381e274aea76a51201a4c609a7caa7d4b9513fd3a506241369fa45c8bdc35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNGJiZjFjNWZmZDk0MjJkOWQ0MWJhNTI5MTAzMGFlYmNiMmJhMTQzNjZiMjM5ZjVlMDNmOWYyMjk1YWI4NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZWM3MDk2MTc1ODg5YzYxNGYxOTllNDE4ZjMyZjMzYjAwYzJmNDE3YTFkYzcwOThmOWFjZDE3NDBmZGNiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNmZkNTM3MjY0YzY3ZDlmZTMyMjFjNzVkM2Q4Y2FmNWI5ZmUyOGM5Njc1MTc1YzA5MDNlZDVkMTQ2YWNlNDMifQ"
         }
       ]
     },
@@ -269,8 +273,12 @@
       "statement": "Conditional edges route between model/after_model and tools based on tool_calls, structured output, and jump_to overrides. model_to_tools checks: (1) explicit jump_to, (2) no AIMessage (exit), (3) no tool_calls (exit), (4) pending tool_calls (route to tools), (5) structured_response present (exit), (6) synthetic tool messages (loop back to model). tools_to_model routes to loop_entry unless return_direct, structured output, or no pending calls remain.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1991-L2042",
-          "version": "repo-lines-v1:sha256:90f3484e1db603ca91961271ffe2716ec68518de6b784495775f9e91208d9a21:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MTk5NmZkM2IyMzMzY2I4NjM2ZDA0ODRiZjE5M2FiMTBkM2EzMDIyYTEzNjVjYjUyMWM1OGViZjBlZDU5NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGIxYjRhOGUzZDA5NTFjMjljOGQ5ZWIxMDA1YmI4ZjJlNTRlMWQyMmJmNWJjNzkzYzdiNWVkODk0NzJkZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2FhN2I3NjczYjkzMmU5YTQ1M2U2ZGJlNWFiN2E2NTQ4ZTkwYzFkMjdiZWQ0NWI2ZDU2NTUwODNmZTg1NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YzliZTg2ODgxZmU3ODAyNTYwNGNjZDUxZjUzMTk5OTIwYTc1ODFkZjE4ZDBiMTJkM2JhZTFkYmJlM2ZmMzMifQ"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2131-L2171",
+          "version": "repo-lines-v1:sha256:089abe50a22e4e3f87891bfe318e4ce5a63091ca66ac17227d180c9fcec7e198:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWI3YWExMjE1Y2RjNjQ2NWMzMWYxNTk2MDIyOWM2YzA4MGI1MzdmYWUxNjcwYzZkNDk0ZTBjYjUyNjEyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZTkwNWQwYjFlMGE0NjgzOTUwMDZhZGYyNGJkY2M2MWU5NDVmZTg5NTBlNmI0ZDg4MWE2YWIxODdlYzVhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTE1ZDU0Njc5ZThkMmFkNzA0YWQ5MzZjMWQwZmRmZGRjMzBjMzNkNDE4NjljMWYzNDE1NzM3YjE5MGIzZDIifQ"
+        },
+        {
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L2214-L2245",
+          "version": "repo-lines-v1:sha256:408928f154107ec95c6ee3583aab87933a305ed4fe9be8f51c7e6e05db3be0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YzMzYWY2YmIwNWFmZTRhMDRjM2EwNDgwMmJjOWFhYjI2ZmJmMzY2NjMyMzIxYTc3ODQ2NzMzM2NjMjE3NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMWJlZDA3OWRkZTIwOWE5MTFiMmI4MjZhMTUyYjdhZGJkYzE3MTljYTJhYmI5ZGJiN2E2NmQ5OTRjOWUzNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZWQxZWIxMTljNTI5ODU5YTdiZWJkMmUyZThmNzI0MTlmMDAzZTI2NzRiN2I3NjIxOGViZTJiMzYxYTAzNjEifQ"
         }
       ]
     },
@@ -329,6 +337,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-02T08:22:09.653Z"
+    "at": "2026-12-13T08:18:19.097Z"
   }
 }

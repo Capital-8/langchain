@@ -29,7 +29,7 @@ sources:
 generated: { by: "openwiki/0.5.0", at: "2026-10-29T08:20:01.046Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-13T08:18:19.097Z
 ---
 
 ## Overview

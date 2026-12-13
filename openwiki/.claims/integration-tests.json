@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eb64c0318541545643c43d341dae25ee4e065f707201981bca287943a6dce74b",
+  "pageVersion": "sha256:0ce1b7c78f3b0dc6610f7c42d93bc0e7072a5d4afd7bd7c4aefc9c5aba3e7a55",
   "claims": [
     {
       "id": "claim_2b394255185b4645a1dcf0e8c628a197",
@@ -228,11 +228,11 @@
     },
     {
       "id": "claim_bf8a85e3a5d74342a3dd8088396f740f",
-      "statement": "LangChain partner packages inherit a standard suite of integration tests via ChatModelIntegrationTests from langchain_tests.integration_tests. Partner test classes override required properties (chat_model_class, chat_model_params) and feature-declaration properties (has_tool_calling, supports_image_inputs, supports_json_mode, etc.) to specify which capabilities to test. Each inherited test method is pre-marked with @pytest.mark.vcr; cassettes are generated automatically with names like test_invoke.yaml.gz or TestOpenAIStandard.test_invoke[model0].yaml.gz. This ensures all partners maintain consistent test coverage and automatically receive new tests when the standard suite is updated.",
+      "statement": "LangChain partner packages inherit a standard suite of integration tests via ChatModelIntegrationTests from langchain_tests.integration_tests. Partner test classes override required properties (chat_model_class, chat_model_params) and feature-declaration properties (has_tool_calling, supports_image_inputs, supports_json_mode, etc.) to specify which capabilities to test. Test methods work with VCR cassettes automatically via fixture configuration; cassettes are generated automatically with names like test_invoke.yaml.gz or TestOpenAIStandard.test_invoke[model0].yaml.gz. This ensures all partners maintain consistent test coverage and automatically receive new tests when the standard suite is updated.",
       "evidence": [
         {
           "resource": "repo://libs/partners/openai/tests/integration_tests/chat_models/test_base_standard.py#L16-L94",
-          "version": "repo-lines-v1:sha256:bd2c60d786f836bed35769da649514788beedd817b5d25366cacf323d85e89f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNWExYzAzOWM1OTM5MGMzOTY0MDlmNTU3OGUzNDU4ZGUzOWI5ZmZjYzY0OTNkZjA4MWM0ODY2YWJlYjI3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU4NTBjODIyNGZjMmVmOTk2MDM0MDM4ZjNlMjJiNzA2YmQwMTk0NjQ4YWU3MTg2ZjY5MzNkZGUwZGRhYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjM0YTQwZWNmNjU1OTUyOGMzODQ4ZDFkZjdkYWYyMzE5ZDFhNGNjOTU5ZWUxNWQ0MzllMjJjNmJmY2U0OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYzM2ZDNlNWQ2ZjgwOGY5NWEwMTc5ODBhN2NjZDUwNGU2MzUyNzEwMGRkYjI2MzJiYmVlNzkxNjc1NDYzOTkifQ"
+          "version": "repo-lines-v1:sha256:a0e004e1aab973247dd9242d839d0b24e26a2d232faebf42efb2a1c91c94ded4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNWExYzAzOWM1OTM5MGMzOTY0MDlmNTU3OGUzNDU4ZGUzOWI5ZmZjYzY0OTNkZjA4MWM0ODY2YWJlYjI3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU4NTBjODIyNGZjMmVmOTk2MDM0MDM4ZjNlMjJiNzA2YmQwMTk0NjQ4YWU3MTg2ZjY5MzNkZGUwZGRhYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjM0YTQwZWNmNjU1OTUyOGMzODQ4ZDFkZjdkYWYyMzE5ZDFhNGNjOTU5ZWUxNWQ0MzllMjJjNmJmY2U0OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYzM2ZDNlNWQ2ZjgwOGY5NWEwMTc5ODBhN2NjZDUwNGU2MzUyNzEwMGRkYjI2MzJiYmVlNzkxNjc1NDYzOTkifQ"
         },
         {
           "resource": "repo://libs/standard-tests/langchain_tests/integration_tests/__init__.py#L36-L60",
@@ -337,6 +337,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-16T08:30:18.041Z"
+    "at": "2026-12-13T08:18:19.097Z"
   }
 }

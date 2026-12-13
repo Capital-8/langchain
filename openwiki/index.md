@@ -24,7 +24,7 @@ okf_version: "0.2"
 - [Runnables: The Composition Protocol](runnables.md) - The Runnable protocol provides a unified, composable interface for every LangChain component. Runnable enables declarative composition through the pipe operator, orchestrates streaming, batch, and async execution, and carries configuration and callbacks through entire chains.
 - [Source Map: Repository File Organization](source-map.md) - Quick reference for locating code by topic, mapping LangChain concepts to their implementation paths across the monorepo including core abstractions, agents, middleware, partners, and configuration files.
 - [Streaming: Token-by-Token Output](streaming.md) - How streaming works across LLM components and chains, token-by-token delivery via AIMessageChunk, callback integration, and memory/latency tradeoffs.
-- [Structured Output and Response Formatting](structured-output.md) - Document the structured output system: response format specification, strategy selection (auto, provider, tool-based), parsing, validation, and middleware integration.
+- [Structured Output and Response Formatting](structured-output.md) - Mechanism to ensure language model responses conform to JSON schemas. Covers strategy selection (tool, provider, auto), schema binding, validation, error handling, and multi-turn patterns in agents.
 - [Tools and Tool Binding](tools.md) - LangChain's tool system enables agents and language models to execute structured actions through schema-aware components with automatic validation, error handling, and callback integration.
 - [Unit Testing and Mocking](unit-tests.md) - Guide to writing unit tests: test structure, mocking chat models, fixtures, assertions, and test coverage for agents and components.
 
